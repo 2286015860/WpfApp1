@@ -1,0 +1,502 @@
+﻿<UserControl x:Class="WpfApp1.Pages.MonitoringPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:WpfApp1.Controls"
+             xmlns:local="clr-namespace:WpfApp1.Pages"
+             mc:Ignorable="d"
+             d:DesignHeight="1000"
+             d:DesignWidth="2000">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="PanelBorderBrush" Color="#4A4A4A"/>
+        <SolidColorBrush x:Key="PanelHeaderBrush" Color="#ECECEC"/>
+        <SolidColorBrush x:Key="PanelBodyBrush" Color="#F8F8F8"/>
+        <SolidColorBrush x:Key="PanelFooterBrush" Color="#7D7D7D"/>
+        <SolidColorBrush x:Key="PipeBrush" Color="#111111"/>
+        <SolidColorBrush x:Key="ActionBlueBrush" Color="#2C68FF"/>
+        <SolidColorBrush x:Key="PlateScreenBackgroundBrush" Color="#E9D8B3"/>
+        <SolidColorBrush x:Key="StatusGreenBrush" Color="#95CF39"/>
+        <SolidColorBrush x:Key="CardGrayBrush" Color="#D2D2D2"/>
+
+        <Style x:Key="DefaultPipeStyle" TargetType="{x:Type controls:PipelineControl}">
+            <Setter Property="PipeThickness" Value="10"/>
+            <Setter Property="PipeOuterBrush" Value="Black"/>
+            <Setter Property="PipeInnerBrush" Value="White"/>
+            <Setter Property="FlowBlockBrush" Value="Blue"/>
+            <Setter Property="FlowBlockLength" Value="20"/>
+            <Setter Property="FlowBlockGap" Value="100"/>
+            <Setter Property="StopBehavior" Value="HoldCurrentFrame"/>
+            <Setter Property="FlowMode" Value="ContinuousBlocks"/>
+        </Style>
+
+        <Style x:Key="DefaultBendPipeStyle" TargetType="{x:Type controls:BendingPipelineControl}">
+            <Setter Property="PipeThickness" Value="10"/>
+            <Setter Property="PipeOuterBrush" Value="Black"/>
+            <Setter Property="PipeInnerBrush" Value="White"/>
+            <Setter Property="FlowBlockBrush" Value="Blue"/>
+            <Setter Property="FlowBlockLength" Value="20"/>
+            <Setter Property="FlowBlockGap" Value="100"/>
+            <Setter Property="StopBehavior" Value="HoldCurrentFrame"/>
+            <Setter Property="FlowMode" Value="ContinuousBlocks"/>
+        </Style>
+
+        <Style x:Key="DefaultValveStyle" TargetType="{x:Type controls:ValveControl}">
+            <Setter Property="ValveWidth" Value="30"/>
+            <Setter Property="ValveHeight" Value="30"/>
+            <Setter Property="StrokeThickness" Value="2.5"/>
+            <Setter Property="ValveBackground" Value="#E5E5E5"/>
+        </Style>
+
+        <!-- Small connector dot shown above pipelines -->
+        <Style x:Key="PipelineConnectorDotStyle" TargetType="{x:Type Grid}">
+            <Setter Property="Width" Value="14"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="Panel.ZIndex" Value="50"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="5*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="10" Background="LightGray">
+            <Grid>
+                <TextBlock Text="切割轨迹" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" FontWeight="Bold" />
+                <Canvas/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="5*" />
+                <RowDefinition Height="6*" />
+            </Grid.RowDefinitions>
+
+            <Border x:Name="PipelinePage" Grid.Row="0" BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Background="#E8F4F8">
+                <Viewbox Stretch="Uniform" StretchDirection="Both">
+                    <Canvas x:Name="PipelineCanvas" Width="1365" Height="655" Background="#E5E5E5">
+
+                        <!-- Pipelines -->
+                        <!-- Left -->
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="50" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="180" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="58" Height="970" Width="250" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="188" Height="410" Width="210" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="330" PositionY="408" Width="250" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="490" Height="150" Width="300" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="UpRight" PositionX="330" PositionY="362" Height="134" Width="300" IsFlowing="False" IsReverseFlow="False"/>
+                        <!-- Right -->
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="50" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="180" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="LeftUp" PositionX="780" PositionY="58" Height="970" Width="250" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="LeftUp" PositionX="820" PositionY="188" Height="410" Width="210" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="780" PositionY="408" Width="250" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="LeftUp" PositionX="730" PositionY="490" Height="150" Width="300" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="730" PositionY="362" Height="134" Width="300" IsFlowing="False" IsReverseFlow="True"/>
+
+                        <!-- valves -->
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="350" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="480" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="350" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="480" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="855" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="990" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="855" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="990" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+
+                        <!-- Pipeline connector dots (overlay only, no pipe matching needed) -->
+                        <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="448" Canvas.Top="48">
+                            <Ellipse Fill="#2E2E2E"/>
+                            <Ellipse Margin="1.5" Fill="#CFCFCF"/>
+                            <Ellipse Margin="4" Fill="#5A5A5A"/>
+                            <Grid.Effect>
+                                <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.35"/>
+                            </Grid.Effect>
+                        </Grid>
+                        <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="898" Canvas.Top="48">
+                            <Ellipse Fill="#2E2E2E"/>
+                            <Ellipse Margin="1.5" Fill="#CFCFCF"/>
+                            <Ellipse Margin="4" Fill="#5A5A5A"/>
+                            <Grid.Effect>
+                                <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.35"/>
+                            </Grid.Effect>
+                        </Grid>
+                        <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="428" Canvas.Top="178">
+                            <Ellipse Fill="#2E2E2E"/>
+                            <Ellipse Margin="1.5" Fill="#CFCFCF"/>
+                            <Ellipse Margin="4" Fill="#5A5A5A"/>
+                            <Grid.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.35"/></Grid.Effect>
+                        </Grid>
+                        <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="918" Canvas.Top="178">
+                            <Ellipse Fill="#2E2E2E"/>
+                            <Ellipse Margin="1.5" Fill="#CFCFCF"/>
+                            <Ellipse Margin="4" Fill="#5A5A5A"/>
+                            <Grid.Effect>
+                                <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.35"/>
+                            </Grid.Effect>
+                        </Grid>
+
+
+                        <!-- Left CU -->
+                        <Border Canvas.Left="30" Canvas.Top="40" Width="100" Height="90" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate CU1" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Online" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="2" Background="{StaticResource PanelFooterBrush}"><TextBlock Text="Full" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="30" Canvas.Top="170" Width="100" Height="90" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate CU2" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Online" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="2" Background="{StaticResource PanelFooterBrush}"><TextBlock Text="Full" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Right CU -->
+                        <Border Canvas.Left="1235" Canvas.Top="40" Width="100" Height="90" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate CU3" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Online" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="2" Background="{StaticResource PanelFooterBrush}"><TextBlock Text="Full" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="1235" Canvas.Top="170" Width="100" Height="90" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate CU4" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Online" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="2" Background="{StaticResource PanelFooterBrush}"><TextBlock Text="Full" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Flow text -->
+                        <Border Canvas.Left="200" Canvas.Top="40" Width="102" Height="28" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#F8F8F8"><TextBlock x:Name="Flow_CU1" Text="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Canvas.Left="225" Canvas.Top="70" Text="Liters/Min" FontSize="9" FontWeight="Bold"/>
+                        <Border Canvas.Left="200" Canvas.Top="170" Width="102" Height="28" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#F8F8F8"><TextBlock x:Name="Flow_CU2" Text="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Canvas.Left="225" Canvas.Top="200" Text="Liters/Min" FontSize="9" FontWeight="Bold"/>
+                        <Border Canvas.Left="1065" Canvas.Top="40" Width="102" Height="28" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#F8F8F8"><TextBlock x:Name="Flow_CU3" Text="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Canvas.Left="1093" Canvas.Top="70" Text="Liters/Min" FontSize="9" FontWeight="Bold"/>
+                        <Border Canvas.Left="1065" Canvas.Top="170" Width="102" Height="28" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#F8F8F8"><TextBlock x:Name="Flow_CU4" Text="0" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <TextBlock Canvas.Left="1093" Canvas.Top="200" Text="Liters/Min" FontSize="9" FontWeight="Bold"/>
+
+                        <!-- FDM cards -->
+                        <Border Canvas.Left="30" Canvas.Top="310" Width="300" Height="120" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#EBEBEB">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="60"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate FDM2" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Offline For Maintenance" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="74"/><ColumnDefinition Width="74"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump:" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="1" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="0" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="2" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><Button x:Name="Btn_Pump_FDM2" Content="On/Off" FontSize="10" Foreground="{StaticResource ActionBlueBrush}" BorderBrush="#7AA6FF" BorderThickness="1" Margin="6"/></Border>
+                                    <Border Grid.Column="3" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0"><TextBlock Text="Pump" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="30" Canvas.Top="462" Width="300" Height="120" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#EBEBEB">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="60"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate FDM1" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Offline For Maintenance" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="74"/><ColumnDefinition Width="74"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump:" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="1" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="0" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="2" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><Button x:Name="Btn_Pump_FDM1" Content="On/Off" FontSize="10" Foreground="{StaticResource ActionBlueBrush}" BorderBrush="#7AA6FF" BorderThickness="1" Margin="6"/></Border>
+                                    <Border Grid.Column="3" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0"><TextBlock Text="Pump" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="1030" Canvas.Top="310" Width="300" Height="120" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#EBEBEB">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="60"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate FDM4" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Offline For Maintenance" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="74"/><ColumnDefinition Width="74"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="1" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><Button x:Name="Btn_Pump_FDM4" Content="On/Off" FontSize="10" Foreground="{StaticResource ActionBlueBrush}" BorderBrush="#7AA6FF" BorderThickness="1" Margin="6"/></Border>
+                                    <Border Grid.Column="2" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump:" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="3" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0"><TextBlock Text="0" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="1030" Canvas.Top="462" Width="300" Height="120" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#EBEBEB">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="60"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Plate FDM3" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Offline For Maintenance" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="76"/><ColumnDefinition Width="74"/><ColumnDefinition Width="74"/><ColumnDefinition Width="76"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="1" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><Button x:Name="Btn_Pump_FDM3" Content="On/Off" FontSize="10" Foreground="{StaticResource ActionBlueBrush}" BorderBrush="#7AA6FF" BorderThickness="1" Margin="6"/></Border>
+                                    <Border Grid.Column="2" Background="#808080" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,1,0"><TextBlock Text="Pump:" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                    <Border Grid.Column="3" Background="#EFEFEF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,1,0,0"><TextBlock Text="0" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="Tank_BathModule1" Canvas.Left="580" Canvas.Top="320" Width="200" Height="150" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Background="#EFEFEF">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="30"/><RowDefinition Height="30"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{StaticResource PanelHeaderBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="Bath Module1" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Border Grid.Row="1" Background="{StaticResource PanelBodyBrush}" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="0,0,0,1"><TextBlock Text="OffLine" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <Grid Grid.Row="2">
+                                    <Rectangle Fill="#8E8E8E" Width="120" Height="60" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Rectangle Width="18" Height="14" Fill="#D9D9D9" Stroke="{StaticResource PanelBorderBrush}" StrokeThickness="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,8"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- arrows -->
+                        <Polygon Points="0,0 30,0 30,-8 45,4 30,16 30,8 0,8" Fill="#111111" Canvas.Left="973" Canvas.Top="16"/>
+                        <Polygon Points="0,0 30,0 30,-8 45,4 30,16 30,8 0,8" Fill="#111111" RenderTransformOrigin="0.5,0.5" Canvas.Left="350" Canvas.Top="16">
+                            <Polygon.RenderTransform>
+                                <ScaleTransform ScaleX="-1"/>
+                            </Polygon.RenderTransform>
+                        </Polygon>
+                        
+                    </Canvas>
+                </Viewbox>
+            </Border>
+
+            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" Margin="0,10,0,0" Background="{StaticResource PlateScreenBackgroundBrush}">
+                <Viewbox Stretch="Uniform" StretchDirection="Both">
+                    <Canvas Width="1365" Height="793" Background="#E5E5E5">
+                        <TextBlock Canvas.Left="535" Canvas.Top="12" Text="Plate CU Main Screen" FontSize="30" FontWeight="Bold"/>
+
+                        <!-- Pipelines by custom controls -->
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="480" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsFlowing="True" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="523" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsFlowing="True" IsReverseFlow="True"/>
+
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="355" PositionY="528" Width="400" Height="85" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="700" Height="120" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="780" Height="180" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="850" Height="240" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="935" Height="300" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="False"/>
+
+                        <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="548" Canvas.Top="603">
+                            <Ellipse Fill="#2E2E2E"/>
+                            <Ellipse Margin="1.5" Fill="#CFCFCF"/>
+                            <Ellipse Margin="4" Fill="#5A5A5A"/>
+                            <Grid.Effect>
+                                <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.35"/>
+                            </Grid.Effect>
+                        </Grid>
+
+
+                        <!-- Valves by custom control -->
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="457" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="500" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="542" ValveColor="Black" ValveBackground="#E5E5E5"/>
+
+                        <!-- Top information panels -->
+                        <Border Canvas.Left="10" Canvas.Top="60" Width="350" Height="110" BorderBrush="#6B6455" BorderThickness="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="27"/>
+                                    <RowDefinition Height="27"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="115"/>
+                                    <ColumnDefinition Width="115"/>
+                                    <ColumnDefinition Width="120"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.ColumnSpan="3" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Clamshell Control Panel" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="1,0,1,1"><TextBlock Text="Setpoint" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Readback" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="RPM" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="1,0,1,1" Background="{StaticResource PanelBodyBrush}"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource PanelBodyBrush}"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="3" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,0,0"><TextBlock Text="Clamshell State" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="1,0,1,1" Background="{StaticResource CardGrayBrush}"><TextBlock Text="Closed" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="{StaticResource CardGrayBrush}"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="390" Canvas.Top="60" Width="230" Height="138" BorderBrush="#6B6455" BorderThickness="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                    <RowDefinition Height="36"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Cell Level Control" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Over Flow" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource StatusGreenBrush}"/>
+                                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="High" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource StatusGreenBrush}"/>
+                                <Border Grid.Row="3" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,0"><TextBlock Text="Low" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="{StaticResource StatusGreenBrush}"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="650" Canvas.Top="60" Width="330" Height="170" BorderBrush="#6B6455" BorderThickness="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="105"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.ColumnSpan="3" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="DC Power Supply Control" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Enable Power Supply" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="OFF" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1">
+                                    <TextBlock Text="" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Setpoint" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="2" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Readback" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="3" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Current(A)" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="3" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="4" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Voltage(V)" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="4" Grid.Column="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="5" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,0"><TextBlock Text="State" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,1,0"><TextBlock Text="Poll" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="{StaticResource CardGrayBrush}"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Canvas.Left="1015" Canvas.Top="60" Width="340" Height="200" BorderBrush="#6B6455" BorderThickness="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="30"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="120"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Interlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Motion Controller OK" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource StatusGreenBrush}"/>
+                                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Containment Leak Alarm" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource StatusGreenBrush}"/>
+                                <Border Grid.Row="3" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Door" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="3" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource CardGrayBrush}"/>
+                                <Border Grid.Row="4" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Maintenance Switch" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="4" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource CardGrayBrush}"/>
+                                <Border Grid.Row="5" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Motion Enabled" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="5" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1" Background="{StaticResource StatusGreenBrush}"/>
+                                <Border Grid.Row="6" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,0"><TextBlock Text="N2" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="{StaticResource StatusGreenBrush}"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Lift control -->
+                        <Border Canvas.Left="10" Canvas.Top="230" Width="350" Height="78" BorderBrush="#6B6455" BorderThickness="2">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="28"/>
+                                    <RowDefinition Height="25"/>
+                                    <RowDefinition Height="25"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="230"/>
+                                    <ColumnDefinition Width="120"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="0" Grid.ColumnSpan="2" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="Lift Control" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14"/></Border>
+                                <Border Grid.Row="1" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,1"><TextBlock Text="Lift Station" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="1" Grid.Column="1" BorderBrush="#6B6455" BorderThickness="0,0,0,1"><TextBlock Text="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="13"/></Border>
+                                <Border Grid.Row="2" Grid.Column="0" BorderBrush="#6B6455" BorderThickness="0,0,1,0"><TextBlock Text="Cell State" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/></Border>
+                                <Border Grid.Row="2" Grid.Column="1"><TextBlock Text="IDLE" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0,0,0" FontSize="13"/></Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Center equipment placeholder -->
+                        <Border Canvas.Left="650" Canvas.Top="240" Width="230" Height="330" BorderThickness="1">
+                            <Grid>
+                                <Rectangle Width="145" Height="94" Fill="#6B9DCB" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,218,0,0"/>
+                                <Ellipse Width="155" Height="20" Fill="#93C6EA" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,195,0,0"/>
+                                <Rectangle Width="165" Height="14" Fill="#7EB2DE" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,185,0,0"/>
+                                <Ellipse Width="165" Height="24" Fill="#6FA9D8" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,156,0,0"/>
+                                <Rectangle Width="52" Height="35" Fill="#6FA9D8" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,150,0,0"/>
+                                <Border Width="65" Height="75" BorderBrush="#D0D0D0" BorderThickness="1" Background="#F8F8F8" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,74,0,0"/>
+                                <Rectangle Width="30" Height="35" Fill="#C7E8FF" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,38,0,0"/>
+                                <Rectangle Width="36" Height="25" Fill="#65A4D7" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Right action buttons -->
+                        <Button Canvas.Left="1030" Canvas.Top="420" Width="235" Height="60" Background="#2A6EF0" Foreground="White" BorderBrush="#2054B5" BorderThickness="1.5" FontSize="28" FontWeight="SemiBold" Content="Stop Program"/>
+                        <Button Canvas.Left="1030" Canvas.Top="490" Width="235" Height="60" Background="#2A6EF0" Foreground="White" BorderBrush="#2054B5" BorderThickness="1.5" FontSize="28" FontWeight="SemiBold" Content="Manual View"/>
+
+                        <!-- Process labels -->
+                        <TextBlock Canvas.Right="1100" Canvas.Top="470" Text="CCR" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="512" Text="DI Rinse" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="557" Text="SAC Aspirator" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="597" Text="SAC Outlet" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="625" Text="Bath Return" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="655" Text="Bath Source" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Canvas.Right="1100" Canvas.Top="687" Text="SAC Inlet" FontSize="20" FontWeight="SemiBold"/>
+
+                        <!-- Arrows -->
+                        <Polygon Points="0,0 36,0 36,-12 56,6 36,24 36,12 0,12" Fill="Black" Canvas.Left="290" Canvas.Top="477"/>
+                        <Polygon Points="0,0 36,0 36,-12 56,6 36,24 36,12 0,12" Fill="Black" Canvas.Left="290" Canvas.Top="521"/>
+                        <Polygon Points="0,0 36,0 36,-12 56,6 36,24 36,12 0,12" Fill="Black" Canvas.Left="290" Canvas.Top="565" RenderTransformOrigin="0.5,0.5">
+                            <Polygon.RenderTransform><ScaleTransform ScaleX="-1"/></Polygon.RenderTransform>
+                        </Polygon>
+                        <Polygon Points="0,0 36,0 36,-12 56,6 36,24 36,12 0,12" Fill="Black" Canvas.Left="290" Canvas.Top="604" RenderTransformOrigin="0.5,0.5">
+                            <Polygon.RenderTransform><ScaleTransform ScaleX="-1"/></Polygon.RenderTransform>
+                        </Polygon>
+                        <Polygon Points="0,0 36,0 36,-12 56,6 36,24 36,12 0,12" Fill="Black" Canvas.Left="290" Canvas.Top="694"/>
+
+                        <!-- RPM box and switch -->
+                        <Border Canvas.Left="670" Canvas.Top="686" Width="90" Height="30" BorderBrush="#4A4A4A" BorderThickness="2" Background="#ECECEC">
+                            <TextBlock Text="0.0 RPM" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+                        </Border>
+                        <Border Canvas.Left="500" Canvas.Top="681" Width="72" Height="40" BorderBrush="#1A3B74" BorderThickness="2" Background="#DDE8FF">
+                            <Button Content="On/Off" Width="72" Height="40" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Foreground="#2E5AA8"/>
+                        </Border>
+                    </Canvas>
+                </Viewbox>
+            </Border>
+        </Grid>
+
+        <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="10" Background="LightYellow">
+            <StackPanel Margin="10">
+                <TextBlock Text="参数监控" FontWeight="Bold" FontSize="14" />
+                <TextBlock Text="当前步骤: " />
+                <TextBlock Text="正在运行: " />
+                <TextBlock Text="当前温度: " />
+                <TextBlock Text="当前位置: " />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,204 @@
+<UserControl x:Class="WpfApp1.Pages.RecipePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:WpfApp1.Pages"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题栏 -->
+        <Border Grid.Row="0" Background="LightBlue" Padding="3" Margin="10,10,10,5">
+            <TextBlock Text="配方管理" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"/>
+        </Border>
+        
+        <!-- 搜索栏 -->
+        <Border Grid.Row="1" Background="LightGray" Padding="5" Margin="10,5,10,5">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="配方号:" VerticalAlignment="Center" Margin="5,0"/>
+                <TextBox Name="SearchRecipeNumberTextBox" Width="120" Height="22" Margin="5,0"/>
+                <TextBlock Text="配方名称:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                <TextBox Name="SearchRecipeNameTextBox" Width="150" Height="22" Margin="5,0"/>
+                <Button Content="搜索" Width="60" Height="22" Margin="10,0,5,0" Click="SearchButton_Click"/>
+                <Button Content="清空" Width="60" Height="22" Margin="5,0" Click="ClearSearchButton_Click"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- 配方列表（带滚动条） -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Margin="10,5,10,5">
+            <DataGrid Name="RecipeDataGrid" AutoGenerateColumns="False" 
+                      CanUserAddRows="False" CanUserDeleteRows="True" SelectionMode="Single"                      
+                      MouseRightButtonUp="RecipeDataGrid_MouseRightButtonUp">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="保存配方" Click="SaveRecipeMenuItem_Click"/>
+                        <MenuItem Header="删除配方" Click="DeleteRecipeMenuItem_Click"/>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <!-- 配方号 -->
+                    <DataGridTextColumn Header="配方号" Binding="{Binding RecipeNumber}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="Text" Value="{Binding RecipeNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                            </Style>
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 配方名称 -->
+                    <DataGridTextColumn Header="配方名称" Binding="{Binding RecipeName}" Width="150">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 轨迹号 -->
+                    <DataGridTextColumn Header="轨迹号" Binding="{Binding TrackNumber}" Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 水罐名称 -->
+                    <DataGridTextColumn Header="水罐名称" Binding="{Binding TankName}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 阀1 -->
+                    <DataGridCheckBoxColumn Header="阀1" Binding="{Binding Valve1}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 阀2 -->
+                    <DataGridCheckBoxColumn Header="阀2" Binding="{Binding Valve2}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 阀3 -->
+                    <DataGridCheckBoxColumn Header="阀3" Binding="{Binding Valve3}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 阀4 -->
+                    <DataGridCheckBoxColumn Header="阀4" Binding="{Binding Valve4}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 阀5 -->
+                    <DataGridCheckBoxColumn Header="阀5" Binding="{Binding Valve5}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 阀6 -->
+                    <DataGridCheckBoxColumn Header="阀6" Binding="{Binding Valve6}" Width="60">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    
+                    <!-- 双控阀1 (1=A, 2=B, 3=C) -->
+                    <DataGridTextColumn Header="双控阀1" Binding="{Binding DualValve1}" Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 双控阀2 (1=A, 2=B, 3=C) -->
+                    <DataGridTextColumn Header="双控阀2" Binding="{Binding DualValve2}" Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 水罐液位 -->
+                    <DataGridTextColumn Header="水罐液位" Binding="{Binding TankLevel, StringFormat=F2}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                    
+                    <!-- 水罐温度 -->
+                    <DataGridTextColumn Header="水罐温度" Binding="{Binding TankTemperature, StringFormat=F2}" Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </ScrollViewer>
+        
+        <!-- 底部按钮栏 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,5,5,5">
+            <Button Content="添加配方" Width="100" Height="25" Margin="5" Click="AddRecipeButton_Click"/>
+            <Button Content="刷新列表" Width="100" Height="25" Margin="5" Click="RefreshRecipeButton_Click"/>
+            <Button Content="保存全部" Width="100" Height="25" Margin="5" Click="SaveAllRecipeButton_Click"/>
+            <Button x:Name="ExportButton" Content="导出Excel" Width="100" Margin="5"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
