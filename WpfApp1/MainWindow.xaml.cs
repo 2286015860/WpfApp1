@@ -40,6 +40,7 @@ namespace WpfApp1
         private bool _isReading;//异步定时器正在读取
         public static bool isConnected = false;//PLC连接状态
         public static string CurrentUser { get; set; } = "当前用户：无用户";//当前登录用户
+        public string CurrentAction { get; set; } = "当前动作：无动作";
         #endregion
 
         public MainWindow()
@@ -47,15 +48,15 @@ namespace WpfApp1
             InitializeComponent();
             this.DataContext = new AdsService();
             MainContentFrame.Navigate(monitoringPage);// 默认显示监控页面
-            
+
             #region 声明接收PLC数据的类
-            //Current_ADM_In = new ObservableCollection<AdsStruct.ADM_In> { new AdsStruct.ADM_In { } };
-            //Current_ADM_Out = new ObservableCollection<AdsStruct.ADM_Out> { new AdsStruct.ADM_Out { } };
+            Current_SystemState = new ObservableCollection<AdsStruct.SystemState_WPF> { new AdsStruct.SystemState_WPF { } };
+            Current_Manual = new ObservableCollection<AdsStruct.Manual_WPF> { new AdsStruct.Manual_WPF { } };
             #endregion
-            
+
             #region 声明与PLC通讯的数据
-            //Com_ADM_In = new ObservableCollection<ADM_In_ADS> { new ADM_In_ADS { } };
-            //Com_ADM_Out = new ObservableCollection<ADM_Out_ADS> { new ADM_Out_ADS { } };
+            Com_SystemState = new ObservableCollection<SystemState_ADS> { new SystemState_ADS { } };
+            Com_Manual = new ObservableCollection<Manual_ADS> { new Manual_ADS { } };
             #endregion
 
             // 读取定时器：每0.1秒读取一次PLC数据
@@ -142,12 +143,12 @@ namespace WpfApp1
             try
             {
                 //读取一次PLC数据
-                //Com_ADM_In[0] = (ADM_In_ADS)client.ReadAny(ADM_In_Handle, typeof(ADM_In_ADS));
-                //Com_ADM_Out[0] = (ADM_Out_ADS)client.ReadAny(ADM_Out_Handle, typeof(ADM_Out_ADS));
+                Com_SystemState[0] = (SystemState_ADS)client.ReadAny(SystemState_Handle, typeof(SystemState_ADS));
+                Com_Manual[0] = (Manual_ADS)client.ReadAny(Manual_Handle, typeof(Manual_ADS));
 
                 //将读取到的PLC数据转换为界面显示的数据
-                //PropertySyncHelper.SyncProperties(Com_ADM_In[0], Current_ADM_In[0]);
-                //PropertySyncHelper.SyncProperties(Com_ADM_Out[0], Current_ADM_Out[0]);
+                PropertySyncHelper.SyncProperties(Com_SystemState[0], Current_SystemState[0]);
+                PropertySyncHelper.SyncProperties(Com_Manual[0], Current_Manual[0]);
             }
             catch (Exception ex)
             {
@@ -171,7 +172,8 @@ namespace WpfApp1
             uint IsConnectedHandle;
             try
             {
-                client.Connect(AMSNETID, PORT);//打开通讯端口，准备读取
+                //client.Connect(AMSNETID,PORT);//打开通讯端口，准备读取
+                client.Connect(PORT);//打开通讯端口，准备读取
                 IsConnectedHandle = client.CreateVariableHandle("Main.isConnected");//创建通讯句柄
                 IsConnected = (bool)client.ReadAny(IsConnectedHandle, typeof(bool));//读取一次PLC数据
                 isConnected = true;//标记通讯已成功建立
@@ -179,7 +181,8 @@ namespace WpfApp1
                 {
                     readTimer.Start();
                 }
-
+                SystemState_Handle = client.CreateVariableHandle("System.SystemState");
+                Manual_Handle = client.CreateVariableHandle("System.Manual");
                 return true;
             }
             catch

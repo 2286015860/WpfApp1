@@ -22,7 +22,7 @@
         </Menu>
         <StatusBar DockPanel.Dock="Bottom" Height="25">
             <StatusBarItem>
-                <TextBlock Text="{Binding CurrentUser}" />
+                <TextBlock Text="当前用户：管理员" />
             </StatusBarItem>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
             <StatusBarItem>
@@ -32,7 +32,7 @@
             </StatusBarItem>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
             <StatusBarItem>
-                <TextBlock Text="{Binding CurrentUser}" />
+                <TextBlock Text="{Binding CurrentAction}" />
             </StatusBarItem>
             
             <StatusBarItem HorizontalAlignment="Right">

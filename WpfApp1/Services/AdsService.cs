@@ -63,28 +63,29 @@ namespace WpfApp1.Services.ADS
 
 
         #region ADS通讯变量句柄
-        static public uint ADM_In_Handle;
-        static public uint ADM_Out_Handle;
+        static public uint SystemState_Handle;
+        static public uint Manual_Handle;
         #endregion
 
 
 
         #region 用于接收PLC返回的数据的结构体变量
-        static public ObservableCollection<AdsStruct.SystemState_ADS> Current_ADM_In { get; set; }
-        //static public ObservableCollection<AdsStruct.ADM_Out> Current_ADM_Out { get; set; }
+        static public ObservableCollection<AdsStruct.SystemState_WPF> Current_SystemState { get; set; }
+        static public ObservableCollection<AdsStruct.Manual_WPF> Current_Manual { get; set; }
         #endregion
 
 
 
         #region 结构体PLC通讯类
-        static public ObservableCollection<SystemState_ADS> Com_ADM_In { get; set; }
-        static public ObservableCollection<ADM_Out_ADS> Com_ADM_Out { get; set; }
+        static public ObservableCollection<SystemState_ADS> Com_SystemState { get; set; }
+        static public ObservableCollection<Manual_ADS> Com_Manual { get; set; }
         #endregion
 
 
 
         #region 定义一个结构体，与PLC中定义的结构体一一对应，用于ADS通讯时的数据传输
         //输入输出、报警变量
+        [StructLayout(LayoutKind.Sequential, Pack = 8)]
         public class SystemState_ADS
         {
             #region DI输入
@@ -321,51 +322,164 @@ namespace WpfApp1.Services.ADS
             #endregion
 
             #region ErrorState报警状态
-
+            //阀打开后，传感器未检测到对应的状态时，报警状态为true
+            //液位上下限、设定后超市时未达到设定值时，报警状态为true
+            
             #endregion
         }
 
         [StructLayout(LayoutKind.Sequential, Pack = 8)]
-        public class ADM_Out_ADS
+        public class Manual_ADS
         {
+            //手动控制的DO输出
             [MarshalAs(UnmanagedType.I1)]
-            public bool DEGASSER_OVER_SIGNAL;
+            public bool PLT1_Main_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool DEGASSER_HIGH_SIGNAL;
+            public bool PLT1_Bath_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool DEGASSER_LOW_SIGNAL;
+            public bool PLT1_Ccr_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT_VAC_OVER_SIGNAL;
+            public bool PLT1_DiRinse_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT_VAC_HIGH_SIGNAL;
+            public bool PLT1_SacAspirator_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT_VAC_LOW_SIGNAL;
+            public bool PLT1_SacInlet_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT1_2_VACUUM_OK;
+            public bool PLT1_Chuck1_Open_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT3_4_VACUUM_OK;
+            public bool PLT1_Chuck1_Close_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT1_2_NEED_VACUUM;
+            public bool PLT1_Chuck2_Open_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool APT3_4_NEED_VACUUM;
+            public bool PLT1_Chuck2_Close_ManualSwitch;
+
             [MarshalAs(UnmanagedType.I1)]
-            public bool DG_NEED_DRAIN;
+            public bool PLT2_Main_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool SP_NEED_DRAIN;
+            public bool PLT2_Bath_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
-            public bool ADM_OK;
+            public bool PLT2_Ccr_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_DiRinse_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_SacAspirator_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_SacInlet_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_Chuck1_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_Chuck1_Close_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_Chuck2_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT2_Chuck2_Close_ManualSwitch;
+
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Main_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Bath_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Ccr_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_DiRinse_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_SacAspirator_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_SacInlet_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Chuck1_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Chuck1_Close_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Chuck2_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT3_Chuck2_Close_ManualSwitch;
+
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Main_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Bath_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Ccr_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_DiRinse_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_SacAspirator_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_SacInlet_Value_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Chuck1_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Chuck1_Close_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Chuck2_Open_ManualSwitch;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool PLT4_Chuck2_Close_ManualSwitch;
+
+            //手动控制的AO输出
             [MarshalAs(UnmanagedType.R4)]
-            public float ADM_PRESSURE;
+            public float PLT1_BallValveOpening_ManualControl;
             [MarshalAs(UnmanagedType.R4)]
-            public float DG_PRESSURE;
+            public float PLT1_TemperatureControl_ManualControl;
+
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT2_BallValveOpening_ManualControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT2_TemperatureControl_ManualControl;
+
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT3_BallValveOpening_ManualControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT3_TemperatureControl_ManualControl;
+
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT4_BallValveOpening_ManualControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT4_TemperatureControl_ManualControl;
+
+            //手动控制的电机输出
             [MarshalAs(UnmanagedType.I1)]
-            public bool SEPARATOR_VACUUM_PUMP_STATUS;
+            public bool TiltMotor_Enable;
             [MarshalAs(UnmanagedType.I1)]
-            public bool DEGASSER_VACUUM_PUMP_STATUS;
+            public bool LiftMotor_Enable;
             [MarshalAs(UnmanagedType.I1)]
-            public bool Separator_Pump_Running;//Separator泵运行中
+            public bool SpanMotor_Enable;
             [MarshalAs(UnmanagedType.I1)]
-            public bool Degasser_Pump_Running;//Degasser泵运行中
+            public bool TiltMotor_Jogfor;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool LiftMotor_Jogfor;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool SpanMotor_Jogfor;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool TiltMotor_Jogback;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool LiftMotor_Jogback;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool SpanMotor_Jogback;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool TiltMotor_AbsBtn;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool LiftMotor_AbsBtn;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool SpanMotor_AbsBtn;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool TiltMotor_RecBtn;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool LiftMotor_RecBtn;
+            [MarshalAs(UnmanagedType.I1)]
+            public bool SpanMotor_RecBtn;
+            [MarshalAs(UnmanagedType.R4)]
+            public float TiltMotor_AbsPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float LiftMotor_AbsPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float SpanMotor_AbsPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float TiltMotor_RecPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float LiftMotor_RecPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float SpanMotor_RecPosition;
         }
         #endregion
 

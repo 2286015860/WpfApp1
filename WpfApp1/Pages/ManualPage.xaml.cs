@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using WpfApp1.Services.ADS;
+using static WpfApp1.Services.ADS.AdsService;
 
 namespace WpfApp1.Pages
 {
@@ -256,5 +259,39 @@ namespace WpfApp1.Pages
             // 刷新当前显示
             ManualSelectComboBox_SelectionChanged(null, null);
         }
+
+        #region 伺服电机1 正转（TiltMotor_Jogfor）按下/松开写入 PLC 示例
+
+        private void TiltMotor1JogforButton_Pressed(object sender, MouseButtonEventArgs e)
+        {
+            SetTiltMotor1Jogfor(true);
+        }
+
+        private void TiltMotor1JogforButton_Released(object sender, MouseButtonEventArgs e)
+        {
+            SetTiltMotor1Jogfor(false);
+        }
+
+        private void TiltMotor1JogforButton_LostMouseCapture(object sender, MouseEventArgs e)
+        {
+            // 异常情况兜底：鼠标离开/捕获丢失时，保证 Jogfor 复位
+            SetTiltMotor1Jogfor(false);
+        }
+
+        private void SetTiltMotor1Jogfor(bool value)
+        {
+            if (Com_Manual == null || Com_Manual.Count == 0) return;
+
+            // 让 UI 也表现为“按下/松开”
+            TiltMotor1JogforButton.IsChecked = value;
+
+            // 先改本地要下发PLC的结构体字段（你后续再把写 PLC 的调用补上）
+            Com_Manual[0].TiltMotor_Jogfor = value;
+
+            // TODO: 在这里调用“写入PLC”的实际方法/事件（你说不用我写 WriteAny）
+            client.WriteAny(Manual_Handle, Com_Manual[0]);
+        }
+
+        #endregion
     }
 }

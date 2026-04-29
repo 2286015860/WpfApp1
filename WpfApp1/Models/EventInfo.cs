@@ -16,7 +16,7 @@ namespace WpfApp1.Models
         /// 事件编号
         /// </summary>
         public string EventNumber { get; set; }
-
+        
         /// <summary>
         /// 事件名称
         /// </summary>
