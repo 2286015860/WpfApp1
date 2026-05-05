@@ -6,7 +6,8 @@
              xmlns:local="clr-namespace:WpfApp1.Pages"
              xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="1000">
+             d:DesignHeight="600" d:DesignWidth="1000"
+             Unloaded="UserControl_Unloaded">
     <UserControl.Resources>
         <!-- 报警状态转换器 -->
         <local:AlarmBrushConverter x:Key="AlarmBrushConverter"/>

@@ -24,7 +24,6 @@ using TwinCAT.TypeSystem;
 using WpfApp1.Services.ADS;
 using static WpfApp1.Services.ADS.AdsService;
 using WpfApp1.Models;
-using DocumentFormat.OpenXml.Drawing;
 
 namespace WpfApp1
 {
