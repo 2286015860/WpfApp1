@@ -83,16 +83,20 @@
 
                         <!-- Pipelines -->
                         <!-- Left -->
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="50" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="180" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="50" Width="325" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="455" PositionY="50" Width="75" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="130" PositionY="180" Width="305" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="435" PositionY="180" Width="95" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="58" Height="970" Width="250" IsFlowing="False" IsReverseFlow="True"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="188" Height="410" Width="210" IsFlowing="False" IsReverseFlow="True"/>
                         <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="330" PositionY="408" Width="250" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="False"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="330" PositionY="490" Height="150" Width="300" IsFlowing="False" IsReverseFlow="True"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="UpRight" PositionX="330" PositionY="362" Height="134" Width="300" IsFlowing="False" IsReverseFlow="False"/>
                         <!-- Right -->
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="50" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="180" Width="400" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="50" Width="70" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="905" PositionY="50" Width="330" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="835" PositionY="180" Width="90" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="925" PositionY="180" Width="310" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="LeftUp" PositionX="780" PositionY="58" Height="970" Width="250" IsFlowing="False" IsReverseFlow="False"/>
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="LeftUp" PositionX="820" PositionY="188" Height="410" Width="210" IsFlowing="False" IsReverseFlow="False"/>
                         <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="780" PositionY="408" Width="250" Orientation="Horizontal" IsFlowing="False" IsReverseFlow="True"/>
@@ -100,14 +104,14 @@
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="730" PositionY="362" Height="134" Width="300" IsFlowing="False" IsReverseFlow="True"/>
 
                         <!-- valves -->
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="350" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="480" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="350" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="480" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="855" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="990" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="855" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" Canvas.Left="990" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_BathValue" Canvas.Left="350" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_MainValue" Canvas.Left="480" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_BathValue" Canvas.Left="350" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_MainValue" Canvas.Left="480" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_MainValue" Canvas.Left="855" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_BathValue" Canvas.Left="990" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_MainValue" Canvas.Left="855" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_BathValue" Canvas.Left="990" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
 
                         <!-- Pipeline connector dots (overlay only, no pipe matching needed) -->
                         <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="448" Canvas.Top="48">
@@ -301,9 +305,9 @@
 
 
                         <!-- Valves by custom control -->
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="457" ValveColor="Black" ValveBackground="#E5E5E5"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="500" ValveColor="Black" ValveBackground="#E5E5E5"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="542" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="CcrValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="457" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="DiRinseValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="500" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="SacValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="542" ValveColor="Black" ValveBackground="#E5E5E5"/>
 
                         <!-- Top information panels -->
                         <Border Canvas.Left="10" Canvas.Top="60" Width="350" Height="110" BorderBrush="#6B6455" BorderThickness="2">

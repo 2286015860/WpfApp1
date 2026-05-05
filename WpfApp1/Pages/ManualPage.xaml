@@ -5,267 +5,670 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:WpfApp1.Pages"
              mc:Ignorable="d" 
-             d:DesignHeight="400" d:DesignWidth="800">
+             d:DesignHeight="400" d:DesignWidth="800"
+             Loaded="ManualPage_OnLoaded"
+             Unloaded="ManualPage_OnUnloaded">
     <Grid>
         <TabControl Margin="10">
             <!-- 第一个页面：所有设备列表 -->
             <TabItem Header="设备控制" Height="30">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10" Background="White">
-                        <!-- 伺服电机控制 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Padding="10">
+                        <!-- PLT1 -->
+                        <GroupBox Header="PLT1 手动" Margin="0,0,0,12" Padding="10" BorderBrush="#CCC" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="伺服电机控制" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" />
-                                
+                                <TextBlock Text="阀" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3" Margin="0,0,0,10">
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="主阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_Main_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|Main|Open"/>
+                                            <Button x:Name="PLT1_Main_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|Main|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="浴液阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_Bath_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|Bath|Open"/>
+                                            <Button x:Name="PLT1_Bath_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|Bath|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="CCR阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_Ccr_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|Ccr|Open"/>
+                                            <Button x:Name="PLT1_Ccr_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|Ccr|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="DI冲洗阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_DiRinse_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|DiRinse|Open"/>
+                                            <Button x:Name="PLT1_DiRinse_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|DiRinse|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac抽吸阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_SacAspirator_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|SacAspirator|Open"/>
+                                            <Button x:Name="PLT1_SacAspirator_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|SacAspirator|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac进水阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_SacInlet_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|1|SacInlet|Open"/>
+                                            <Button x:Name="PLT1_SacInlet_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|1|SacInlet|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="气缸" FontWeight="Bold" Margin="0,6,0,6"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    
-                                    <!-- 伺服电机1 -->
-                                    <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,10,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="伺服电机1" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <ToggleButton
-                                                    x:Name="TiltMotor1JogforButton"
-                                                    Content="正转"
-                                                    Width="80"
-                                                    ClickMode="Press"
-                                                    PreviewMouseLeftButtonDown="TiltMotor1JogforButton_Pressed"
-                                                    PreviewMouseLeftButtonUp="TiltMotor1JogforButton_Released"
-                                                    LostMouseCapture="TiltMotor1JogforButton_LostMouseCapture" />
-                                                <ToggleButton Content="反转" Width="80" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="目标位置: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="前往" Width="80" />
-                                            </StackPanel>
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Chuck1" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_Chuck1_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|1|1|Open"/>
+                                            <Button x:Name="PLT1_Chuck1_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|1|1|Reset"/>
+                                            <Button x:Name="PLT1_Chuck1_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|1|1|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <!-- 伺服电机2 -->
-                                    <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="10,0,0,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="伺服电机2" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="正转" Width="80" />
-                                                <Button Content="反转" Width="80" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="目标位置: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="前往" Width="80" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Chuck2" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT1_Chuck2_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|1|2|Open"/>
+                                            <Button x:Name="PLT1_Chuck2_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|1|2|Reset"/>
+                                            <Button x:Name="PLT1_Chuck2_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|1|2|Close"/>
                                         </StackPanel>
-                                    </Border>
+                                    </StackPanel>
                                 </Grid>
+                                <TextBlock Text="模拟量手动" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="球阀开度" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT1_BallValveOpening_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT1_BallValveOpening_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|1|Ball"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="温控设定" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT1_TemperatureControl_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT1_TemperatureControl_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|1|Temp"/>
+                                </StackPanel>
                             </StackPanel>
-                        </Border>
-                        
-                        <!-- 三位五通阀控制 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Padding="10">
+                        </GroupBox>
+
+                        <!-- PLT2 -->
+                        <GroupBox Header="PLT2 手动" Margin="0,0,0,12" Padding="10" BorderBrush="#CCC" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="三位五通阀控制" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" />
-                                
+                                <TextBlock Text="阀" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3" Margin="0,0,0,10">
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="主阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_Main_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|Main|Open"/>
+                                            <Button x:Name="PLT2_Main_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|Main|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="浴液阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_Bath_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|Bath|Open"/>
+                                            <Button x:Name="PLT2_Bath_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|Bath|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="CCR阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_Ccr_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|Ccr|Open"/>
+                                            <Button x:Name="PLT2_Ccr_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|Ccr|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="DI冲洗阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_DiRinse_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|DiRinse|Open"/>
+                                            <Button x:Name="PLT2_DiRinse_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|DiRinse|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac抽吸阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_SacAspirator_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|SacAspirator|Open"/>
+                                            <Button x:Name="PLT2_SacAspirator_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|SacAspirator|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac进水阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_SacInlet_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|2|SacInlet|Open"/>
+                                            <Button x:Name="PLT2_SacInlet_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|2|SacInlet|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="气缸" FontWeight="Bold" Margin="0,6,0,6"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    
-                                    <!-- 三位五通阀1 -->
-                                    <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,10,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="三位五通阀1" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="位置1" Width="80" />
-                                                <Button Content="位置2" Width="80" />
-                                                <Button Content="位置3" Width="80" />
-                                            </StackPanel>
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Chuck1" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_Chuck1_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|2|1|Open"/>
+                                            <Button x:Name="PLT2_Chuck1_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|2|1|Reset"/>
+                                            <Button x:Name="PLT2_Chuck1_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|2|1|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <!-- 三位五通阀2 -->
-                                    <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="10,0,0,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="三位五通阀2" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="位置1" Width="80" />
-                                                <Button Content="位置2" Width="80" />
-                                                <Button Content="位置3" Width="80" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Chuck2" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT2_Chuck2_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|2|2|Open"/>
+                                            <Button x:Name="PLT2_Chuck2_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|2|2|Reset"/>
+                                            <Button x:Name="PLT2_Chuck2_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|2|2|Close"/>
                                         </StackPanel>
-                                    </Border>
+                                    </StackPanel>
                                 </Grid>
+                                <TextBlock Text="模拟量手动" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="球阀开度" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT2_BallValveOpening_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT2_BallValveOpening_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|2|Ball"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="温控设定" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT2_TemperatureControl_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT2_TemperatureControl_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|2|Temp"/>
+                                </StackPanel>
                             </StackPanel>
-                        </Border>
-                        
-                        <!-- 单控阀控制 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Padding="10">
+                        </GroupBox>
+
+                        <!-- PLT3 -->
+                        <GroupBox Header="PLT3 手动" Margin="0,0,0,12" Padding="10" BorderBrush="#CCC" BorderThickness="1">
                             <StackPanel>
-                                <TextBlock Text="单控阀控制" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" />
-                                
-                                <WrapPanel Orientation="Horizontal">
-                                    <!-- 单控阀1-6 -->
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀1" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                <TextBlock Text="阀" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3" Margin="0,0,0,10">
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="主阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_Main_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|Main|Open"/>
+                                            <Button x:Name="PLT3_Main_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|Main|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀2" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="浴液阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_Bath_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|Bath|Open"/>
+                                            <Button x:Name="PLT3_Bath_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|Bath|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀3" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="CCR阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_Ccr_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|Ccr|Open"/>
+                                            <Button x:Name="PLT3_Ccr_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|Ccr|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀4" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="DI冲洗阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_DiRinse_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|DiRinse|Open"/>
+                                            <Button x:Name="PLT3_DiRinse_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|DiRinse|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀5" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac抽吸阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_SacAspirator_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|SacAspirator|Open"/>
+                                            <Button x:Name="PLT3_SacAspirator_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|SacAspirator|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <Border BorderBrush="LightGray" BorderThickness="1" Padding="10" Width="150">
-                                        <StackPanel>
-                                            <TextBlock Text="单控阀6" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <Button Content="开" Width="60" />
-                                                <Button Content="关" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac进水阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_SacInlet_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|3|SacInlet|Open"/>
+                                            <Button x:Name="PLT3_SacInlet_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|3|SacInlet|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                </WrapPanel>
-                            </StackPanel>
-                        </Border>
-                        
-                        <!-- 水罐控制 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Padding="10">
-                            <StackPanel>
-                                <TextBlock Text="水罐控制" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" />
-                                
+                                    </StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="气缸" FontWeight="Bold" Margin="0,6,0,6"/>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    
-                                    <!-- 水罐1 -->
-                                    <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="1" Margin="0,0,10,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="水罐1" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="液位: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="设置" Width="60" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="温度: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="设置" Width="60" />
-                                            </StackPanel>
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Chuck1" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_Chuck1_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|3|1|Open"/>
+                                            <Button x:Name="PLT3_Chuck1_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|3|1|Reset"/>
+                                            <Button x:Name="PLT3_Chuck1_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|3|1|Close"/>
                                         </StackPanel>
-                                    </Border>
-                                    
-                                    <!-- 水罐2 -->
-                                    <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="10,0,0,0" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="水罐2" FontWeight="Bold" />
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="液位: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="设置" Width="60" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                                <TextBlock Text="温度: " VerticalAlignment="Center" />
-                                                <TextBox Width="100" />
-                                                <Button Content="设置" Width="60" />
-                                            </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Chuck2" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT3_Chuck2_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|3|2|Open"/>
+                                            <Button x:Name="PLT3_Chuck2_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|3|2|Reset"/>
+                                            <Button x:Name="PLT3_Chuck2_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|3|2|Close"/>
                                         </StackPanel>
-                                    </Border>
+                                    </StackPanel>
                                 </Grid>
+                                <TextBlock Text="模拟量手动" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="球阀开度" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT3_BallValveOpening_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT3_BallValveOpening_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|3|Ball"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="温控设定" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT3_TemperatureControl_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT3_TemperatureControl_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|3|Temp"/>
+                                </StackPanel>
                             </StackPanel>
-                        </Border>
+                        </GroupBox>
+
+                        <!-- PLT4 -->
+                        <GroupBox Header="PLT4 手动" Margin="0,0,0,12" Padding="10" BorderBrush="#CCC" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="阀" FontWeight="Bold" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3" Margin="0,0,0,10">
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="主阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_Main_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|Main|Open"/>
+                                            <Button x:Name="PLT4_Main_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|Main|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="浴液阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_Bath_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|Bath|Open"/>
+                                            <Button x:Name="PLT4_Bath_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|Bath|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="CCR阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_Ccr_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|Ccr|Open"/>
+                                            <Button x:Name="PLT4_Ccr_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|Ccr|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="DI冲洗阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_DiRinse_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|DiRinse|Open"/>
+                                            <Button x:Name="PLT4_DiRinse_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|DiRinse|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac抽吸阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_SacAspirator_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|SacAspirator|Open"/>
+                                            <Button x:Name="PLT4_SacAspirator_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|SacAspirator|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="Sac进水阀" FontSize="11" Foreground="Gray"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_SacInlet_Value_ManualSwitch_OpenBtn" Content="开" Width="56" Margin="0,0,6,0" Click="ValveManual_Click" Tag="V|4|SacInlet|Open"/>
+                                            <Button x:Name="PLT4_SacInlet_Value_ManualSwitch_CloseBtn" Content="关" Width="56" Click="ValveManual_Click" Tag="V|4|SacInlet|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </UniformGrid>
+                                <TextBlock Text="气缸" FontWeight="Bold" Margin="0,6,0,6"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                        <TextBlock Text="Chuck1" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_Chuck1_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|4|1|Open"/>
+                                            <Button x:Name="PLT4_Chuck1_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|4|1|Reset"/>
+                                            <Button x:Name="PLT4_Chuck1_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|4|1|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                        <TextBlock Text="Chuck2" FontWeight="SemiBold"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Button x:Name="PLT4_Chuck2_OpenCmd" Content="开" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|4|2|Open"/>
+                                            <Button x:Name="PLT4_Chuck2_ResetCmd" Content="复位" Width="56" Margin="0,0,6,0" Click="ChuckManual_Click" Tag="C|4|2|Reset"/>
+                                            <Button x:Name="PLT4_Chuck2_CloseCmd" Content="关" Width="56" Click="ChuckManual_Click" Tag="C|4|2|Close"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="模拟量手动" FontWeight="Bold" Margin="0,12,0,6"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="球阀开度" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT4_BallValveOpening_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT4_BallValveOpening_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|4|Ball"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="温控设定" VerticalAlignment="Center" Width="88"/>
+                                    <TextBox x:Name="PLT4_TemperatureControl_Manual_Tb" Width="100" Margin="0,0,8,0"/>
+                                    <Button x:Name="PLT4_TemperatureControl_Manual_Apply" Content="确定" Width="56" Click="AnalogManualApply_Click" Tag="A|4|Temp"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <!-- 电机手动（Tilt / Lift / Span） -->
+                        <GroupBox x:Name="MotorManual_GroupBox" Header="电机手动" Margin="0,0,0,8" Padding="10" BorderBrush="#CCC" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Tilt -->
+                                <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Tilt 轴" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <CheckBox x:Name="TiltMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Tilt"
+                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <Button x:Name="TiltMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Tilt|F"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                            <Button x:Name="TiltMotor_Jogback_Btn" Content="反转" Width="64" Tag="J|Tilt|B"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="当前位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Tilt_ActPosition, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                            <TextBlock Text="当前速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Tilt_ActVelocity, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="绝对位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="TiltMotor_AbsPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="TiltMotor_AbsApply_Btn" Content="绝对定位" MinWidth="72" Tag="M|Tilt|Abs" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="相对位移" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="TiltMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="TiltMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Tilt|Rec" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <!-- Lift -->
+                                <Border Grid.Column="1" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="4,0,4,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Lift 轴" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <CheckBox x:Name="LiftMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Lift"
+                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <Button x:Name="LiftMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Lift|F"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                            <Button x:Name="LiftMotor_Jogback_Btn" Content="反转" Width="64" Tag="J|Lift|B"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="当前位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Lift_ActPosition, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                            <TextBlock Text="当前速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Lift_ActVelocity, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="绝对位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="LiftMotor_AbsPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="LiftMotor_AbsApply_Btn" Content="绝对定位" MinWidth="72" Tag="M|Lift|Abs" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="相对位移" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="LiftMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="LiftMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Lift|Rec" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <!-- Span -->
+                                <Border Grid.Column="2" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="8,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Span 轴" FontWeight="Bold" Margin="0,0,0,8"/>
+                                        <CheckBox x:Name="SpanMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Span"
+                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <Button x:Name="SpanMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Span|F"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                            <Button x:Name="SpanMotor_Jogback_Btn" Content="反转" Width="64" Tag="J|Span|B"
+                                                    PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
+                                                    PreviewMouseLeftButtonUp="MotorJog_PreviewMouseUp"
+                                                    LostMouseCapture="MotorJog_LostMouseCapture"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="当前位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Span_ActPosition, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                            <TextBlock Text="当前速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBlock VerticalAlignment="Center"
+                                                       Text="{Binding Span_ActVelocity, StringFormat={}{0:F2}, FallbackValue=---, TargetNullValue=---}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <TextBlock Text="绝对位置" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="SpanMotor_AbsPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="SpanMotor_AbsApply_Btn" Content="绝对定位" MinWidth="72" Tag="M|Span|Abs" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="相对位移" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="SpanMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="SpanMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Span|Rec" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </GroupBox>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
             
-            <!-- 第二个页面：统一调度 -->
-            <TabItem Header="统一调度" Height="30" HorizontalAlignment="Right" Margin="0,-1,-2,1" Width="64">
-                <StackPanel Margin="10" Background="White">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="2*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <!-- 设备类型选择 -->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
-                            <TextBlock Text="设备类型: " VerticalAlignment="Center" />
-                            <ComboBox Name="ManualSelectComboBox" Width="150" SelectionChanged="ManualSelectComboBox_SelectionChanged">
-                                <ComboBoxItem Content="伺服电机" />
-                                <ComboBoxItem Content="三位五通阀" />
-                                <ComboBoxItem Content="单控阀" />
-                                <ComboBoxItem Content="水罐" />
-                            </ComboBox>
-                        </StackPanel>
-                    
-                        <!-- 设备选择列表 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Margin="0,0,0,10" Grid.Row="1">
+            <!-- 统一调度：勾选设备后按住执行；按下写阀/气缸/模拟量/电机，松开仅将电机点动清零 -->
+            <TabItem Header="统一调度" Height="30">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10" Background="White">
+                        <TextBlock Text="统一调度" FontWeight="Bold" FontSize="16" Margin="0,0,0,6"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#555" FontSize="12" Margin="0,0,0,12"
+                                   Text="请勾选参与对象后，按住「执行正向/反向操作」：按下时一次性写入 PLC；松手时仅将已勾选电机轴的点动（Jogfor/Jogback）清零，阀、气缸、模拟量保持按下时的设定。"/>
+                        <!-- 参与设备：每工位每设备单独勾选 -->
+                        <Border BorderBrush="#CCC" BorderThickness="1" Padding="12" Margin="0,0,0,14" Background="#FAFAFA" CornerRadius="2">
                             <StackPanel>
-                                <TextBlock Text="选择设备 (可多选)" FontWeight="Bold" Margin="0,0,0,10" />
-                                <ListBox Name="CurrentList">
-
-                                </ListBox>
-                            </StackPanel>
-                        </Border>
-                    
-                        <!-- 统一控制区域 -->
-                        <Border BorderBrush="Black" BorderThickness="1" Padding="10" Grid.Row="2">
-                            <StackPanel>
-                                <TextBlock Text="统一控制" FontWeight="Bold" FontSize="14" Margin="0,0,0,10" />
-                                <StackPanel Name="StackPanel1" Orientation="Horizontal">
-
+                                <TextBlock Text="参与设备" FontWeight="Bold" FontSize="14" Margin="0,0,0,6"/>
+                                <TextBlock TextWrapping="Wrap" Foreground="#555" FontSize="11" Margin="0,0,0,8"
+                                           Text="每个工位下列出单控阀、气缸、模拟量通道，可单独勾选；电机三轴单独勾选。"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Button Content="全部勾选" Width="88" Height="28" Margin="0,0,8,0"
+                                            Click="UnifiedSched_SelectAll_Click"/>
+                                    <Button Content="全部清空" Width="88" Height="28"
+                                            Click="UnifiedSched_ClearAll_Click"/>
                                 </StackPanel>
-                                <!-- 具体控制选项将根据选择的设备类型动态显示 -->
+
+                                <!-- PLT1 -->
+                                <GroupBox Header="PLT1" Margin="0,0,0,8" Padding="8">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                                            <Button Content="本工位全选" Width="88" Height="26" Margin="0,0,6,0" Tag="1"
+                                                    Click="UnifiedSched_PltSelectAll_Click"/>
+                                            <Button Content="本工位全清" Width="88" Height="26" Tag="1"
+                                                    Click="UnifiedSched_PltClearAll_Click"/>
+                                        </StackPanel>
+                                        <TextBlock Text="单控阀" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT1_Main_Cb" Content="主阀" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_Bath_Cb" Content="浴液" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_Ccr_Cb" Content="CCR" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_DiRinse_Cb" Content="DI冲洗" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_SacAsp_Cb" Content="Sac抽吸" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_SacInlet_Cb" Content="Sac进水" Margin="0,0,10,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="气缸" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT1_Chuck1_Cb" Content="Chuck1" Margin="0,0,14,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_Chuck2_Cb" Content="Chuck2" Margin="0,0,14,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="模拟量" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <CheckBox x:Name="UnifiedSched_PLT1_BallAo_Cb" Content="球阀开度" Margin="0,0,12,0"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT1_TempAo_Cb" Content="温控" Margin="0,0,12,0"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <!-- PLT2 -->
+                                <GroupBox Header="PLT2" Margin="0,0,0,8" Padding="8">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                                            <Button Content="本工位全选" Width="88" Height="26" Margin="0,0,6,0" Tag="2"
+                                                    Click="UnifiedSched_PltSelectAll_Click"/>
+                                            <Button Content="本工位全清" Width="88" Height="26" Tag="2"
+                                                    Click="UnifiedSched_PltClearAll_Click"/>
+                                        </StackPanel>
+                                        <TextBlock Text="单控阀" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT2_Main_Cb" Content="主阀" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_Bath_Cb" Content="浴液" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_Ccr_Cb" Content="CCR" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_DiRinse_Cb" Content="DI冲洗" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_SacAsp_Cb" Content="Sac抽吸" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_SacInlet_Cb" Content="Sac进水" Margin="0,0,10,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="气缸" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT2_Chuck1_Cb" Content="Chuck1" Margin="0,0,14,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_Chuck2_Cb" Content="Chuck2" Margin="0,0,14,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="模拟量" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <CheckBox x:Name="UnifiedSched_PLT2_BallAo_Cb" Content="球阀开度" Margin="0,0,12,0"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT2_TempAo_Cb" Content="温控" Margin="0,0,12,0"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <!-- PLT3 -->
+                                <GroupBox Header="PLT3" Margin="0,0,0,8" Padding="8">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                                            <Button Content="本工位全选" Width="88" Height="26" Margin="0,0,6,0" Tag="3"
+                                                    Click="UnifiedSched_PltSelectAll_Click"/>
+                                            <Button Content="本工位全清" Width="88" Height="26" Tag="3"
+                                                    Click="UnifiedSched_PltClearAll_Click"/>
+                                        </StackPanel>
+                                        <TextBlock Text="单控阀" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT3_Main_Cb" Content="主阀" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_Bath_Cb" Content="浴液" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_Ccr_Cb" Content="CCR" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_DiRinse_Cb" Content="DI冲洗" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_SacAsp_Cb" Content="Sac抽吸" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_SacInlet_Cb" Content="Sac进水" Margin="0,0,10,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="气缸" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT3_Chuck1_Cb" Content="Chuck1" Margin="0,0,14,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_Chuck2_Cb" Content="Chuck2" Margin="0,0,14,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="模拟量" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <CheckBox x:Name="UnifiedSched_PLT3_BallAo_Cb" Content="球阀开度" Margin="0,0,12,0"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT3_TempAo_Cb" Content="温控" Margin="0,0,12,0"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <!-- PLT4 -->
+                                <GroupBox Header="PLT4" Margin="0,0,0,8" Padding="8">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                                            <Button Content="本工位全选" Width="88" Height="26" Margin="0,0,6,0" Tag="4"
+                                                    Click="UnifiedSched_PltSelectAll_Click"/>
+                                            <Button Content="本工位全清" Width="88" Height="26" Tag="4"
+                                                    Click="UnifiedSched_PltClearAll_Click"/>
+                                        </StackPanel>
+                                        <TextBlock Text="单控阀" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT4_Main_Cb" Content="主阀" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_Bath_Cb" Content="浴液" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_Ccr_Cb" Content="CCR" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_DiRinse_Cb" Content="DI冲洗" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_SacAsp_Cb" Content="Sac抽吸" Margin="0,0,10,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_SacInlet_Cb" Content="Sac进水" Margin="0,0,10,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="气缸" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,6">
+                                            <CheckBox x:Name="UnifiedSched_PLT4_Chuck1_Cb" Content="Chuck1" Margin="0,0,14,4"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_Chuck2_Cb" Content="Chuck2" Margin="0,0,14,4"/>
+                                        </WrapPanel>
+                                        <TextBlock Text="模拟量" FontSize="11" Foreground="Gray"/>
+                                        <WrapPanel Margin="0,2,0,0">
+                                            <CheckBox x:Name="UnifiedSched_PLT4_BallAo_Cb" Content="球阀开度" Margin="0,0,12,0"/>
+                                            <CheckBox x:Name="UnifiedSched_PLT4_TempAo_Cb" Content="温控" Margin="0,0,12,0"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <TextBlock Text="电机" FontWeight="SemiBold" Margin="0,4,0,4"/>
+                                <WrapPanel Orientation="Horizontal">
+                                    <CheckBox x:Name="UnifiedSched_MotorTilt_Cb" Content="Tilt" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="UnifiedSched_MotorLift_Cb" Content="Lift" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                                    <CheckBox x:Name="UnifiedSched_MotorSpan_Cb" Content="Span" Margin="0,0,20,0" VerticalAlignment="Center"/>
+                                </WrapPanel>
                             </StackPanel>
                         </Border>
-                    </Grid>
-                </StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- 正向 -->
+                            <Border Grid.Column="0" BorderBrush="#CCC" BorderThickness="1" Padding="14" CornerRadius="2" Background="#FAFAFA">
+                                <StackPanel>
+                                    <TextBlock Text="正向操作" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="20"
+                                               Text="• 对已勾选的单控阀：→开（True）&#x0a;• 对已勾选的气缸：→Close 复位、Open 置位（开）&#x0a;• 对已勾选的模拟量通道：→100%&#x0a;• 对已勾选电机轴：→正转（Jogfor）"/>
+                                    <Button x:Name="UnifiedSchedule_Forward_Btn" Content="执行正向操作" Height="44" MinWidth="160"
+                                            FontSize="13" Margin="0,12,0,0" HorizontalAlignment="Left"
+                                            PreviewMouseLeftButtonDown="UnifiedSchedule_Forward_PreviewMouseDown"
+                                            PreviewMouseLeftButtonUp="UnifiedSchedule_Execute_PreviewMouseUp"
+                                            LostMouseCapture="UnifiedSchedule_Execute_LostMouseCapture"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- 反向 -->
+                            <Border Grid.Column="2" BorderBrush="#CCC" BorderThickness="1" Padding="14" CornerRadius="2" Background="#FAFAFA">
+                                <StackPanel>
+                                    <TextBlock Text="反向操作" FontWeight="Bold" FontSize="14" Margin="0,0,0,10"/>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="20"
+                                               Text="• 对已勾选的单控阀：→关（False）&#x0a;• 对已勾选的气缸：→Open 复位、Close 置位（关）&#x0a;• 对已勾选的模拟量通道：→0%&#x0a;• 对已勾选电机轴：→反转（Jogback）"/>
+                                    <Button x:Name="UnifiedSchedule_Reverse_Btn" Content="执行反向操作" Height="44" MinWidth="160"
+                                            FontSize="13" Margin="0,12,0,0" HorizontalAlignment="Left"
+                                            PreviewMouseLeftButtonDown="UnifiedSchedule_Reverse_PreviewMouseDown"
+                                            PreviewMouseLeftButtonUp="UnifiedSchedule_Execute_PreviewMouseUp"
+                                            LostMouseCapture="UnifiedSchedule_Execute_LostMouseCapture"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
     </Grid>

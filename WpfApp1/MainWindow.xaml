@@ -26,15 +26,8 @@
             </StatusBarItem>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
             <StatusBarItem>
-                <TextBlock
-                    Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ConnectionStatusText}"
-                    Foreground="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ConnectionStatusBrush}" />
+                <TextBlock Name="ConnentState" Text="通讯状态：未连接" />
             </StatusBarItem>
-            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <StatusBarItem>
-                <TextBlock Text="{Binding CurrentAction}" />
-            </StatusBarItem>
-            
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock Text="版本: 1.0.0" />
             </StatusBarItem>

@@ -14,7 +14,7 @@
             <Setter Property="Stroke" Value="Gray"/>
             <Setter Property="StrokeThickness" Value="1"/>
         </Style>
-        
+
         <!-- IO状态指示器样式（更小） -->
         <Style x:Key="IoIndicatorStyle" TargetType="Ellipse">
             <Setter Property="Width" Value="14"/>
@@ -24,7 +24,7 @@
             <Setter Property="Fill" Value="LightGray"/>
             <Setter Property="Margin" Value="2"/>
         </Style>
-        
+
         <!-- 分组框样式 -->
         <Style x:Key="GroupBoxStyle" TargetType="GroupBox">
             <Setter Property="Margin" Value="5"/>
@@ -32,14 +32,14 @@
             <Setter Property="BorderBrush" Value="#FF007ACC"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
-        
+
         <!-- 标签样式 -->
         <Style x:Key="LabelStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="5,2"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
-        
+
         <!-- 数值显示样式 -->
         <Style x:Key="ValueTextStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -48,7 +48,7 @@
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Margin" Value="5,2"/>
         </Style>
-        
+
         <!-- Tab样式 -->
         <Style x:Key="CustomTabStyle" TargetType="TabItem">
             <Setter Property="FontSize" Value="14"/>
@@ -56,324 +56,897 @@
             <Setter Property="Padding" Value="20,8"/>
         </Style>
     </UserControl.Resources>
-    
+
     <Grid Background="#FFF0F0F0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        
+
         <!-- 页面标题 -->
         <Border Grid.Row="0" Background="#FF007ACC" Padding="10">
             <TextBlock Text="IO监控中心" FontSize="20" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
         </Border>
-        
+
         <!-- TabControl 切换页面 -->
         <TabControl Grid.Row="1" Margin="5" BorderThickness="0" Background="Transparent">
-            <!-- 设备监控页面 -->
+            <!-- 设备监控：PLT1–PLT4，与 AdsStruct.SystemState_WPF 对齐；伺服为占位直至 PLC 字段落地。 -->
             <TabItem Header="设备监控" Style="{StaticResource CustomTabStyle}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="10">
+                    <StackPanel Margin="10">
+
+                        <GroupBox Header="PLT1 平台" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel>
+                        <GroupBox Header="阀门 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        
-                        <!-- 左侧：输入信号 -->
-                        <StackPanel Grid.Column="0" Margin="5">
-                            <!-- 限位开关 -->
-                            <GroupBox Header="限位开关（输入）" Style="{StaticResource GroupBoxStyle}">
-                                <UniformGrid Columns="2" Margin="5">
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LimitSwitch1" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="限位开关1" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LimitSwitch2" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="限位开关2" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LimitSwitch3" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="限位开关3" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LimitSwitch4" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="限位开关4" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                </UniformGrid>
-                            </GroupBox>
-                            
-                            <!-- 液位开关 -->
-                            <GroupBox Header="液位开关（输入）" Style="{StaticResource GroupBoxStyle}">
-                                <UniformGrid Columns="2" Margin="5">
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch1" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关1" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch2" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关2" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch3" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关3" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch4" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关4" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch5" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关5" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch6" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关6" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch7" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关7" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="5">
-                                        <Ellipse x:Name="LevelSwitch8" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="液位开关8" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                </UniformGrid>
-                            </GroupBox>
-                            
-                            <!-- 流量计 -->
-                            <GroupBox Header="流量计（输入）" Style="{StaticResource GroupBoxStyle}">
-                                <Grid Margin="5">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
-                                        <RowDefinition Height="Auto"/>
-                                    </Grid.RowDefinitions>
-                                    
-                                    <Border Grid.Row="0" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="流量计1" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center"/>
-                                            <TextBlock x:Name="FlowMeter1Value" Text="0.00 L/min" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC"/>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="流量计2" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center"/>
-                                            <TextBlock x:Name="FlowMeter2Value" Text="0.00 L/min" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC"/>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="流量计3" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center"/>
-                                            <TextBlock x:Name="FlowMeter3Value" Text="0.00 L/min" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC"/>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="流量计4" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center"/>
-                                            <TextBlock x:Name="FlowMeter4Value" Text="0.00 L/min" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC"/>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </GroupBox>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Main_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀反馈" Style="{StaticResource LabelStyle}"/>
                         </StackPanel>
-                        
-                        <!-- 右侧：输出信号 -->
-                        <StackPanel Grid.Column="1" Margin="5">
-                            <!-- 伺服电机 -->
-                            <GroupBox Header="伺服电机（输出）" Style="{StaticResource GroupBoxStyle}">
-                                <Grid Margin="5">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    
-                                    <!-- 伺服电机1 -->
-                                    <Border Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="伺服电机1" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <TextBlock x:Name="ServoPosition" Text="0.00 mm" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="0,5"/>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
-                                                <Ellipse x:Name="ServoStatus" Width="16" Height="16" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="5,0"/>
-                                                <TextBlock x:Name="ServoStatusText" Text="停止" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <!-- 伺服电机2 -->
-                                    <Border Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="伺服电机2" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <TextBlock x:Name="Servo2Position" Text="0.00 mm" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="0,5"/>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,5">
-                                                <Ellipse x:Name="Servo2Status" Width="16" Height="16" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="5,0"/>
-                                                <TextBlock x:Name="Servo2StatusText" Text="停止" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </GroupBox>
-                            
-                            <!-- 双控阀 -->
-                            <GroupBox Header="双控阀（输出）" Style="{StaticResource GroupBoxStyle}">
-                                <Grid Margin="5">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    
-                                    <Border Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="双控阀1" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                                                <Ellipse x:Name="DualValve1IndicatorA" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="A" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,10,0"/>
-                                                <Ellipse x:Name="DualValve1IndicatorB" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="B" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,10,0"/>
-                                                <Ellipse x:Name="DualValve1IndicatorC" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="C" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,0,0"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="双控阀2" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
-                                                <Ellipse x:Name="DualValve2IndicatorA" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="A" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,10,0"/>
-                                                <Ellipse x:Name="DualValve2IndicatorB" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="B" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,10,0"/>
-                                                <Ellipse x:Name="DualValve2IndicatorC" Width="16" Height="16" Fill="LightGray" Stroke="Gray" Margin="5,0"/>
-                                                <TextBlock Text="C" Style="{StaticResource LabelStyle}" FontSize="11" Margin="2,0,0,0"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </GroupBox>
-                            
-                            <!-- 单控阀 -->
-                            <GroupBox Header="单控阀（输出）" Style="{StaticResource GroupBoxStyle}">
-                                <UniformGrid Columns="3" Margin="5">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve1" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀1" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve2" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀2" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve3" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀3" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve4" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀4" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve5" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀5" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
-                                        <Ellipse x:Name="SingleValve6" Style="{StaticResource StatusIndicatorStyle}" Fill="Gray"/>
-                                        <TextBlock Text="单控阀6" Style="{StaticResource LabelStyle}"/>
-                                    </StackPanel>
-                                </UniformGrid>
-                            </GroupBox>
-                            
-                            <!-- 比例阀 -->
-                            <GroupBox Header="比例阀（输出）" Style="{StaticResource GroupBoxStyle}">
-                                <Grid Margin="5">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    
-                                    <Border Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="15">
-                                        <StackPanel>
-                                            <TextBlock Text="比例阀1" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <TextBlock x:Name="ProportionalValve1Value" Text="0.0 %" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC" Margin="0,10"/>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="15">
-                                        <StackPanel>
-                                            <TextBlock Text="比例阀2" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <TextBlock x:Name="ProportionalValve2Value" Text="0.0 %" Style="{StaticResource ValueTextStyle}" Foreground="#FF007ACC" Margin="0,10"/>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </GroupBox>
-                            
-                            <!-- 温度控制器 -->
-                            <GroupBox Header="温度控制器（输出）" Style="{StaticResource GroupBoxStyle}">
-                                <Grid Margin="5">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    
-                                    <Border Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="温度控制器1" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <Grid Margin="0,5">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                </Grid.RowDefinitions>
-                                                
-                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="设定温度：" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TempController1Setpoint" Text="0.0 °C" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left"/>
-                                                
-                                                <TextBlock Grid.Row="1" Grid.Column="0" Text="实际温度：" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TempController1Actual" Text="0.0 °C" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
-                                            </Grid>
-                                        </StackPanel>
-                                    </Border>
-                                    
-                                    <Border Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="5" Padding="10">
-                                        <StackPanel>
-                                            <TextBlock Text="温度控制器2" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontWeight="Bold"/>
-                                            <Grid Margin="0,5">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                </Grid.RowDefinitions>
-                                                
-                                                <TextBlock Grid.Row="0" Grid.Column="0" Text="设定温度：" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TempController2Setpoint" Text="0.0 °C" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left"/>
-                                                
-                                                <TextBlock Grid.Row="1" Grid.Column="0" Text="实际温度：" Style="{StaticResource LabelStyle}" FontSize="11"/>
-                                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TempController2Actual" Text="0.0 °C" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
-                                            </Grid>
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </GroupBox>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Bath_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀反馈" Style="{StaticResource LabelStyle}"/>
                         </StackPanel>
-                    </Grid>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Ccr_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_DiRinse_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_SacAspirator_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_SacInlet_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="阀门 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Main_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Bath_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Ccr_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_DiRinse_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_SacAspirator_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_SacInlet_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck1_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck1_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck2_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck2_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel Margin="5">
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 1（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck1_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT1_Chuck1_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck1_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck1_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck1_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 2（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT1_Chuck2_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT1_Chuck2_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck2_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck2_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT1_Chuck2_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输入（AI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chuck 悬出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT1_ChuckOverhang" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Epeak 液位：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT1_EpeakLevel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="SAC 入口流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT1_SacInletFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="浴液流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DevMonA_PLT1_BathFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="浴槽温度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="DevMonA_PLT1_BathTemperatureSensor" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输出（AO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="球阀开度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT1_BallValveOpening" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="温控输出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT1_TemperatureControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="浴液液位控制：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT1_BathLevelControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="伺服轴（PLT1，占位 — 未接 PLC）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="0,4,0,0" Padding="8">
+                        <UniformGrid Columns="3" Margin="2">
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        </UniformGrid>
+                        </Border>
+                        </Grid>
+                        </GroupBox>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="PLT2 平台" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel>
+                        <GroupBox Header="阀门 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Main_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Bath_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Ccr_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_DiRinse_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_SacAspirator_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_SacInlet_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="阀门 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Main_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Bath_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Ccr_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_DiRinse_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_SacAspirator_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_SacInlet_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck1_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck1_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck2_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck2_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel Margin="5">
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 1（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck1_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT2_Chuck1_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck1_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck1_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck1_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 2（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT2_Chuck2_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT2_Chuck2_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck2_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck2_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT2_Chuck2_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输入（AI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chuck 悬出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT2_ChuckOverhang" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Epeak 液位：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT2_EpeakLevel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="SAC 入口流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT2_SacInletFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="浴液流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DevMonA_PLT2_BathFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="浴槽温度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="DevMonA_PLT2_BathTemperatureSensor" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输出（AO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="球阀开度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT2_BallValveOpening" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="温控输出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT2_TemperatureControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="浴液液位控制：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT2_BathLevelControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="伺服轴（PLT2，占位 — 未接 PLC）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="0,4,0,0" Padding="8">
+                        <UniformGrid Columns="3" Margin="2">
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        </UniformGrid>
+                        </Border>
+                        </Grid>
+                        </GroupBox>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="PLT3 平台" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel>
+                        <GroupBox Header="阀门 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Main_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Bath_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Ccr_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_DiRinse_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_SacAspirator_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_SacInlet_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="阀门 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Main_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Bath_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Ccr_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_DiRinse_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_SacAspirator_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_SacInlet_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck1_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck1_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck2_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck2_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel Margin="5">
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 1（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck1_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT3_Chuck1_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck1_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck1_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck1_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 2（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT3_Chuck2_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT3_Chuck2_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck2_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck2_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT3_Chuck2_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输入（AI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chuck 悬出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT3_ChuckOverhang" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Epeak 液位：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT3_EpeakLevel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="SAC 入口流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT3_SacInletFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="浴液流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DevMonA_PLT3_BathFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="浴槽温度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="DevMonA_PLT3_BathTemperatureSensor" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输出（AO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="球阀开度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT3_BallValveOpening" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="温控输出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT3_TemperatureControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="浴液液位控制：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT3_BathLevelControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="伺服轴（PLT3，占位 — 未接 PLC）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="0,4,0,0" Padding="8">
+                        <UniformGrid Columns="3" Margin="2">
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        </UniformGrid>
+                        </Border>
+                        </Grid>
+                        </GroupBox>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="PLT4 平台" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel>
+                        <GroupBox Header="阀门 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Main_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Bath_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Ccr_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_DiRinse_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_SacAspirator_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_SacInlet_ValueSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀反馈" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="阀门 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Main_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="主阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Bath_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="浴液阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Ccr_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="CCR 阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_DiRinse_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="DI 冲洗阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_SacAspirator_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 吸引阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_SacInlet_Value" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="SAC 入口阀输出" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输入（DI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck1_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck1_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸1 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck2_OpenSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 开到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="3">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck2_CloseSensor" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="气缸2 关到位" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="气缸 — 数字量输出（DO）" Style="{StaticResource GroupBoxStyle}">
+                        <StackPanel Margin="5">
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 1（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck1_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT4_Chuck1_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck1_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck1_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck1_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        <StackPanel Margin="0,6,0,0">
+                        <TextBlock Text="气缸 2（DO）" FontWeight="Bold" Style="{StaticResource LabelStyle}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <Ellipse x:Name="DevMon_PLT4_Chuck2_Open" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="开线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,16,0"/>
+                        <Ellipse x:Name="DevMon_PLT4_Chuck2_Close" Style="{StaticResource IoIndicatorStyle}"/>
+                        <TextBlock Text="关线圈" VerticalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck2_LblOpen" Text="开" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck2_LblNeutral" Text="无状态" FontSize="13" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#FF888888"/>
+                        <TextBlock Text="|" VerticalAlignment="Center" Foreground="#FFCCCCCC" Margin="0,0,14,0"/>
+                        <TextBlock x:Name="DevMonC_PLT4_Chuck2_LblClose" Text="关" FontSize="13" VerticalAlignment="Center" Foreground="#FF888888"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输入（AI）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chuck 悬出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT4_ChuckOverhang" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Epeak 液位：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT4_EpeakLevel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="SAC 入口流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT4_SacInletFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="浴液流量：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DevMonA_PLT4_BathFlow" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="浴槽温度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="DevMonA_PLT4_BathTemperatureSensor" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="模拟量输出（AO）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="球阀开度：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="DevMonA_PLT4_BallValveOpening" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="温控输出：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DevMonA_PLT4_TemperatureControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="浴液液位控制：" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT4_BathLevelControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
+                        </Grid>
+                        </GroupBox>
+                        <GroupBox Header="伺服轴（PLT4，占位 — 未接 PLC）" Style="{StaticResource GroupBoxStyle}">
+                        <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="0,4,0,0" Padding="8">
+                        <UniformGrid Columns="3" Margin="2">
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
+                        <StackPanel>
+                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
+                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        </StackPanel>
+                        </StackPanel>
+                        </Border>
+                        </UniformGrid>
+                        </Border>
+                        </Grid>
+                        </GroupBox>
+                        </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            
+
             <!-- IO监控页面 -->
             <TabItem Header="IO监控" Style="{StaticResource CustomTabStyle}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <Grid Margin="10">
+                    <Grid Margin="10" Grid.IsSharedSizeScope="True">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
@@ -382,9 +955,9 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        
-                        <!-- 数字量输入（32位） -->
-                        <GroupBox Grid.Row="0" Grid.Column="0" Header="数字量输入（32位）" Style="{StaticResource GroupBoxStyle}">
+
+                        <!-- 数字量输入（64位） -->
+                        <GroupBox Grid.Row="0" Grid.Column="0" Header="数字量输入（64位）" Style="{StaticResource GroupBoxStyle}">
                             <UniformGrid Columns="8" Margin="5">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
                                     <Ellipse x:Name="DigitalInput0" Style="{StaticResource IoIndicatorStyle}"/>
@@ -420,105 +993,233 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
                                     <Ellipse x:Name="DigitalInput8" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI08" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput9" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI09" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput10" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI10" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput11" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput9" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI11" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput12" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput10" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI12" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput13" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput11" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI13" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput14" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput12" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI14" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput15" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput13" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI15" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput16" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput14" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI16" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput17" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput15" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI17" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput18" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI18" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput19" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI19" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput20" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput16" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI20" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput21" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput17" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI21" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput22" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput18" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI22" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput23" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput19" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI23" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput24" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput20" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI24" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput25" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput21" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI25" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput26" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput22" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI26" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput27" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput23" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI27" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput28" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI28" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput29" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DI29" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput30" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput24" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI30" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalInput31" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalInput25" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DI31" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput26" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI32" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput27" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI33" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput28" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI34" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput29" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI35" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput30" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI36" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput31" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI37" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput32" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI40" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput33" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI41" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput34" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI42" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput35" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI43" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput36" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI44" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput37" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI45" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput38" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI46" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput39" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI47" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput40" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI50" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput41" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI51" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput42" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI52" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput43" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI53" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput44" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI54" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput45" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI55" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput46" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI56" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput47" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI57" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput48" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI60" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput49" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI61" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput50" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI62" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput51" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI63" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput52" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI64" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput53" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI65" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput54" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI66" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput55" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI67" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput56" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI70" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput57" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI71" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput58" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI72" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput59" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI73" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput60" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI74" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput61" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI75" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput62" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI76" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalInput63" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DI77" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                             </UniformGrid>
                         </GroupBox>
-                        
-                        <!-- 数字量输出（32位） -->
-                        <GroupBox Grid.Row="0" Grid.Column="1" Header="数字量输出（32位）" Style="{StaticResource GroupBoxStyle}">
+
+                        <!-- 数字量输出（64位） -->
+                        <GroupBox Grid.Row="0" Grid.Column="1" Header="数字量输出（64位）" Style="{StaticResource GroupBoxStyle}">
                             <UniformGrid Columns="8" Margin="5">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
                                     <Ellipse x:Name="DigitalOutput0" Style="{StaticResource IoIndicatorStyle}"/>
@@ -554,228 +1255,554 @@
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
                                     <Ellipse x:Name="DigitalOutput8" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO08" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput9" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO09" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput10" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO10" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput11" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput9" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO11" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput12" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput10" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO12" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput13" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput11" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO13" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput14" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput12" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO14" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput15" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput13" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO15" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput16" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput14" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO16" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput17" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput15" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO17" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput18" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO18" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput19" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO19" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput20" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput16" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO20" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput21" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput17" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO21" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput22" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput18" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO22" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput23" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput19" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO23" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput24" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput20" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO24" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput25" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput21" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO25" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput26" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput22" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO26" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput27" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput23" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO27" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput28" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO28" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput29" Style="{StaticResource IoIndicatorStyle}"/>
-                                    <TextBlock Text="DO29" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
-                                </StackPanel>
-                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput30" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput24" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO30" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
-                                    <Ellipse x:Name="DigitalOutput31" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <Ellipse x:Name="DigitalOutput25" Style="{StaticResource IoIndicatorStyle}"/>
                                     <TextBlock Text="DO31" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput26" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO32" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput27" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO33" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput28" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO34" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput29" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO35" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput30" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO36" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput31" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO37" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput32" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO40" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput33" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO41" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput34" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO42" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput35" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO43" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput36" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO44" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput37" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO45" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput38" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO46" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput39" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO47" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput40" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO50" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput41" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO51" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput42" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO52" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput43" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO53" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput44" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO54" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput45" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO55" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput46" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO56" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput47" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO57" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput48" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO60" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput49" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO61" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput50" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO62" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput51" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO63" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput52" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO64" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput53" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO65" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput54" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO66" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput55" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO67" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput56" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO70" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput57" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO71" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput58" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO72" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput59" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO73" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput60" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO74" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput61" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO75" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput62" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO76" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="3">
+                                    <Ellipse x:Name="DigitalOutput63" Style="{StaticResource IoIndicatorStyle}"/>
+                                    <TextBlock Text="DO77" Style="{StaticResource LabelStyle}" FontSize="9" HorizontalAlignment="Center" Margin="0"/>
                                 </StackPanel>
                             </UniformGrid>
                         </GroupBox>
-                        
-                        <!-- 模拟量输入（8位） -->
-                        <GroupBox Grid.Row="1" Grid.Column="0" Header="模拟量输入（8位）" Style="{StaticResource GroupBoxStyle}">
+
+                        <!-- 模拟量输入：32 路，1-8/9-16/17-24/25-32 对应 PLT1-4；每平台第 6-8 路预留 -->
+                        <GroupBox Grid.Row="1" Grid.Column="0" Header="模拟量输入（32路）" Style="{StaticResource GroupBoxStyle}">
                             <Grid Margin="5">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow0"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow1"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow2"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow3"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow4"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow5"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow6"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow7"/>
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                
                                 <Border Grid.Row="0" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI00" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput0" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput0" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI01" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput1" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput1" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI02" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput2" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput2" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI03" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput3" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput3" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI04" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput4" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput4" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI05" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput5" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput5" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI06" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput6" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput6" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AI07" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogInput7" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogInput7" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI10" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput8" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI11" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput9" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI12" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput10" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI13" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput11" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI14" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput12" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI15" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput13" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI16" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput14" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI17" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput15" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="4" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI20" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput16" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="4" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI21" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput17" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="4" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI22" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput18" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="4" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI23" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput19" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="5" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI24" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput20" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="5" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI25" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput21" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="5" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI26" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput22" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="5" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI27" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput23" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="6" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI30" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput24" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="6" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI31" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput25" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="6" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI32" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput26" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="6" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI33" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput27" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="7" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI34" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput28" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="7" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI35" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput29" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="7" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI36" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput30" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="7" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI37" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput31" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>
                         </GroupBox>
-                        
-                        <!-- 模拟量输出（8位） -->
-                        <GroupBox Grid.Row="1" Grid.Column="1" Header="模拟量输出（8位）" Style="{StaticResource GroupBoxStyle}">
+
+                        <!-- 模拟量输出：16 路，每平台 4 路；第 4 路预留 -->
+                        <GroupBox Grid.Row="1" Grid.Column="1" Header="模拟量输出（16路）" Style="{StaticResource GroupBoxStyle}">
                             <Grid Margin="5">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow0"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow1"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow2"/>
+                                    <RowDefinition Height="Auto" SharedSizeGroup="IoAnalogRow3"/>
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                
                                 <Border Grid.Row="0" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AO00" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput0" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogOutput0" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AO01" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput1" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogOutput1" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AO02" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput2" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogOutput2" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="0" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
                                         <TextBlock Text="AO03" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput3" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock x:Name="AnalogOutput3" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
-                                        <TextBlock Text="AO04" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput4" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock Text="AO10" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput4" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
-                                        <TextBlock Text="AO05" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput5" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock Text="AO11" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput5" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
-                                        <TextBlock Text="AO06" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput6" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock Text="AO12" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput6" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
                                     <StackPanel>
-                                        <TextBlock Text="AO07" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
-                                        <TextBlock x:Name="AnalogOutput7" Text="0.0%" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                        <TextBlock Text="AO13" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput7" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO20" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput8" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO21" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput9" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO22" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput10" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="2" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO23" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput11" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="0" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO30" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput12" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="1" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO31" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput13" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="2" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO32" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput14" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="3" Grid.Column="3" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO33" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput15" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
                                     </StackPanel>
                                 </Border>
                             </Grid>

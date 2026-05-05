@@ -1,30 +1,48 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\",
+  "WorkspaceRootPath": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\wpfapp1\\services\\adsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\adsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|WpfApp1||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|c:\\users\\22860\\desktop\\wpf\\wpfapp1\\wpfapp1\\pages\\manualpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|c:\\users\\hu152\\desktop\\wpf\\wpfapp1\\wpfapp1\\pages\\manualpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
       "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\manualpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\wpfapp1\\pages\\manualpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\manualpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\pages\\monitoringpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\monitoringpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\wpfapp1\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
       "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\mainwindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\wpfapp1\\models\\adsstruct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\services\\adsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\services\\adsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\pages\\manualpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\manualpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\models\\adsstruct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\models\\adsstruct.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\pages\\iopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\iopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\wpfapp1\\pages\\iopage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|solutionrelative:wpfapp1\\pages\\iopage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59BBB146-B4DE-434D-8797-273C0015357E}|WpfApp1\\WpfApp1.csproj|c:\\users\\hu152\\desktop\\wpf\\wpfapp1\\wpfapp1\\||{B270807C-D8C6-49EB-8EBE-8E8D566637A1}|5e9a8ac2-4f34-4521-858f-4c248ba31532"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,32 +52,41 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml",
-              "RelativeToolTip": "WpfApp1\\MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-04-29T08:54:38Z"
+              "DocumentIndex": 0,
+              "Title": "WpfApp1",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\WpfApp1.csproj",
+              "RelativeDocumentMoniker": "WpfApp1\\WpfApp1.csproj",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\WpfApp1.csproj",
+              "RelativeToolTip": "WpfApp1\\WpfApp1.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-05-05T12:16:08.522Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "ManualPage.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml.cs",
               "RelativeDocumentMoniker": "WpfApp1\\Pages\\ManualPage.xaml.cs",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml.cs",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml.cs",
               "RelativeToolTip": "WpfApp1\\Pages\\ManualPage.xaml.cs",
-              "ViewState": "AgIAAAkBAAAAAAAAAAD4vxcBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACYAAAAAAAAAAAAswGUAAABHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-29T09:21:55.26Z",
               "EditorCaption": ""
@@ -67,48 +94,92 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "MonitoringPage.xaml",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\MonitoringPage.xaml",
+              "RelativeDocumentMoniker": "WpfApp1\\Pages\\MonitoringPage.xaml",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\MonitoringPage.xaml",
+              "RelativeToolTip": "WpfApp1\\Pages\\MonitoringPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-05-05T06:25:33.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
+              "RelativeToolTip": "WpfApp1\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAKcAAABmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T02:08:08.628Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdsService.cs",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Services\\AdsService.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Services\\AdsService.cs",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Services\\AdsService.cs",
+              "RelativeToolTip": "WpfApp1\\Services\\AdsService.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAADwv7YAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-28T01:27:12.25Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IoPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\IoPage.xaml.cs",
+              "RelativeDocumentMoniker": "WpfApp1\\Pages\\IoPage.xaml.cs",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\IoPage.xaml.cs",
+              "RelativeToolTip": "WpfApp1\\Pages\\IoPage.xaml.cs",
+              "ViewState": "AgIAAP8BAAAAAAAAAAAqwBACAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T12:24:16.999Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "IoPage.xaml",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\IoPage.xaml",
+              "RelativeDocumentMoniker": "WpfApp1\\Pages\\IoPage.xaml",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\IoPage.xaml",
+              "RelativeToolTip": "WpfApp1\\Pages\\IoPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-29T11:59:01.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml",
+              "RelativeToolTip": "WpfApp1\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-04-29T08:54:38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "ManualPage.xaml",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml",
               "RelativeDocumentMoniker": "WpfApp1\\Pages\\ManualPage.xaml",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Pages\\ManualPage.xaml",
               "RelativeToolTip": "WpfApp1\\Pages\\ManualPage.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-04-29T08:49:47.504Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AdsService.cs",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Services\\AdsService.cs",
-              "RelativeDocumentMoniker": "WpfApp1\\Services\\AdsService.cs",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Services\\AdsService.cs",
-              "RelativeToolTip": "WpfApp1\\Services\\AdsService.cs",
-              "ViewState": "AgIAAH8BAAAAAAAAAAAAAIkBAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-28T01:27:12.25Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "WpfApp1\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\MainWindow.xaml.cs",
-              "RelativeToolTip": "WpfApp1\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAJoAAAAAAAAAAAAAAKwAAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-28T02:08:08.628Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "AdsStruct.cs",
-              "DocumentMoniker": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Models\\AdsStruct.cs",
+              "DocumentMoniker": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Models\\AdsStruct.cs",
               "RelativeDocumentMoniker": "WpfApp1\\Models\\AdsStruct.cs",
-              "ToolTip": "C:\\Users\\22860\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Models\\AdsStruct.cs",
+              "ToolTip": "C:\\Users\\hu152\\Desktop\\WPF\\WpfApp1\\WpfApp1\\Models\\AdsStruct.cs",
               "RelativeToolTip": "WpfApp1\\Models\\AdsStruct.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJEBAAAAAAAAAAA6wKQBAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-28T01:27:19.605Z"
             }

@@ -1,0 +1,100 @@
+                        <GroupBox Grid.Row="1" Grid.Column="1" Header="模拟量输出（16路）" Style="{StaticResource GroupBoxStyle}">
+                            <UniformGrid Columns="4" Margin="5">
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO00" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput0" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO01" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput1" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO02" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput2" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO03" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput3" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO10" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput4" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO11" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput5" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO12" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput6" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO13" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput7" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO20" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput8" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO21" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput9" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO22" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput10" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO23" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput11" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO30" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput12" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO31" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput13" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO32" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput14" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AO33" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogOutput15" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </GroupBox>

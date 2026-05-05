@@ -21,7 +21,7 @@ namespace WpfApp1.Services.ADS
     public class AdsService : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
-        static public string AMSNETID = "192.168.2.1.1.1";//目标的AMSnetid
+        static public string AMSNETID = "192.168.36.1.1.1";//目标的AMSnetid
         static public int PORT = 851;//目标的端口号
         static public AdsClient client = new AdsClient();//创建一个AdsClient对象
 
@@ -65,6 +65,7 @@ namespace WpfApp1.Services.ADS
         #region ADS通讯变量句柄
         static public uint SystemState_Handle;
         static public uint Manual_Handle;
+        static public uint DevicePerameter_Handle;
         #endregion
 
 
@@ -72,6 +73,7 @@ namespace WpfApp1.Services.ADS
         #region 用于接收PLC返回的数据的结构体变量
         static public ObservableCollection<AdsStruct.SystemState_WPF> Current_SystemState { get; set; }
         static public ObservableCollection<AdsStruct.Manual_WPF> Current_Manual { get; set; }
+        static public ObservableCollection<AdsStruct.DevicePerameter_WPF> Current_DevicePerameter { get; set; }
         #endregion
 
 
@@ -79,6 +81,7 @@ namespace WpfApp1.Services.ADS
         #region 结构体PLC通讯类
         static public ObservableCollection<SystemState_ADS> Com_SystemState { get; set; }
         static public ObservableCollection<Manual_ADS> Com_Manual { get; set; }
+        static public ObservableCollection<DevicePerameter_ADS> Com_DevicePerameter { get; set; }
         #endregion
 
 
@@ -270,6 +273,8 @@ namespace WpfApp1.Services.ADS
             public float PLT1_SacInletFlow;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT1_BathFlow;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT1_BathTemperatureSensor;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT2_ChuckOverhang;
@@ -279,6 +284,8 @@ namespace WpfApp1.Services.ADS
             public float PLT2_SacInletFlow;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT2_BathFlow;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT2_BathTemperatureSensor;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT3_ChuckOverhang;
@@ -288,6 +295,8 @@ namespace WpfApp1.Services.ADS
             public float PLT3_SacInletFlow;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT3_BathFlow;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT3_BathTemperatureSensor;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT4_ChuckOverhang;
@@ -297,6 +306,8 @@ namespace WpfApp1.Services.ADS
             public float PLT4_SacInletFlow;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT4_BathFlow;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT4_BathTemperatureSensor;
             #endregion
 
             #region AO模拟量输出
@@ -304,21 +315,29 @@ namespace WpfApp1.Services.ADS
             public float PLT1_BallValveOpening;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT1_TemperatureControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT1_BathLevelControl;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT2_BallValveOpening;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT2_TemperatureControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT2_BathLevelControl;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT3_BallValveOpening;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT3_TemperatureControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT3_BathLevelControl;
 
             [MarshalAs(UnmanagedType.R4)]
             public float PLT4_BallValveOpening;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT4_TemperatureControl;
+            [MarshalAs(UnmanagedType.R4)]
+            public float PLT4_BathLevelControl;
             #endregion
 
             #region ErrorState报警状态
@@ -331,7 +350,7 @@ namespace WpfApp1.Services.ADS
         [StructLayout(LayoutKind.Sequential, Pack = 8)]
         public class Manual_ADS
         {
-            //手动控制的DO输出
+            #region 手动控制的DO输出
             [MarshalAs(UnmanagedType.I1)]
             public bool PLT1_Main_Value_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
@@ -415,8 +434,9 @@ namespace WpfApp1.Services.ADS
             public bool PLT4_Chuck2_Open_ManualSwitch;
             [MarshalAs(UnmanagedType.I1)]
             public bool PLT4_Chuck2_Close_ManualSwitch;
+            #endregion
 
-            //手动控制的AO输出
+            #region 手动控制的AO输出
             [MarshalAs(UnmanagedType.R4)]
             public float PLT1_BallValveOpening_ManualControl;
             [MarshalAs(UnmanagedType.R4)]
@@ -436,8 +456,9 @@ namespace WpfApp1.Services.ADS
             public float PLT4_BallValveOpening_ManualControl;
             [MarshalAs(UnmanagedType.R4)]
             public float PLT4_TemperatureControl_ManualControl;
+            #endregion
 
-            //手动控制的电机输出
+            #region 手动控制的电机输出
             [MarshalAs(UnmanagedType.I1)]
             public bool TiltMotor_Enable;
             [MarshalAs(UnmanagedType.I1)]
@@ -480,6 +501,35 @@ namespace WpfApp1.Services.ADS
             public float LiftMotor_RecPosition;
             [MarshalAs(UnmanagedType.R4)]
             public float SpanMotor_RecPosition;
+            #endregion
+        }
+
+        [StructLayout(LayoutKind.Sequential, Pack = 8)]
+        public class DevicePerameter_ADS
+        {
+            #region 伺服电机
+            [MarshalAs(UnmanagedType.I1)]
+            public bool Tilt_EnableSign;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Tilt_ActPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Tilt_ActVelocity;
+
+            [MarshalAs(UnmanagedType.I1)]
+            public bool Lift_EnableSign;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Lift_ActPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Lift_ActVelocity;
+
+
+            [MarshalAs(UnmanagedType.I1)]
+            public bool Span_EnableSign;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Span_ActPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float Span_ActVelocity;
+            #endregion
         }
         #endregion
 

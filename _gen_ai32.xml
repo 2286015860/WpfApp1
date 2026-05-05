@@ -1,0 +1,196 @@
+                        <GroupBox Grid.Row="1" Grid.Column="0" Header="模拟量输入（32路）" Style="{StaticResource GroupBoxStyle}">
+                            <UniformGrid Columns="4" Margin="5">
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI00" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput0" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI01" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput1" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI02" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput2" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI03" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput3" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI04" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput4" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI05" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput5" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI06" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput6" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI07" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput7" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI10" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput8" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI11" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput9" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI12" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput10" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI13" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput11" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI14" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput12" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI15" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput13" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI16" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput14" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI17" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput15" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI20" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput16" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI21" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput17" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI22" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput18" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI23" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput19" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI24" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput20" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI25" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput21" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI26" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput22" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI27" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput23" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI30" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput24" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI31" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput25" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI32" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput26" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI33" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput27" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI34" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput28" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI35" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput29" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI36" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput30" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="3" Padding="8">
+                                    <StackPanel>
+                                        <TextBlock Text="AI37" Style="{StaticResource LabelStyle}" HorizontalAlignment="Center" FontSize="10" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AnalogInput31" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="#FF007ACC"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </GroupBox>

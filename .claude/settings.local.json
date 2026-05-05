@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /d \"c:\\\\Users\\\\hu152\\\\Desktop\\\\WPF\\\\WpfApp1\")",
+      "Bash(dotnet build *)"
+    ]
+  }
+}
