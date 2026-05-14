@@ -38,8 +38,7 @@ namespace WpfApp1
         #region 属性变量
         private bool _isReading;//异步定时器正在读取
         private static bool _isConnectedPrev;//上一拍 isConnected，用于上升沿/下降沿判定
-        public static bool isConnected = false;//PLC连接状态
-        private bool _handlesNeedInit = true; // 首次启动或断线后需要重建句柄    
+        public static bool isConnected = false;//PLC连接状态   
         public static string CurrentUser { get; set; } = "当前用户：无用户";//当前登录用户
         public string CurrentAction { get; set; } = "当前动作：无动作";
         #endregion
@@ -70,14 +69,16 @@ namespace WpfApp1
             try
             {
                 //打开ADS通讯并初始化读取，成功则开启异步定时器持续读取，否则开启每秒重连
-                client.Connect(AMSNETID, PORT);
-                //client.Connect(PORT);
+                //client.Connect(AMSNETID, PORT);
+                client.Connect(PORT);
                 uint isConnectedHandle = client.CreateVariableHandle("Main.isConnected");//创建通讯句柄
                 _ = (bool)client.ReadAny(isConnectedHandle, typeof(bool));//读取一次PLC数据
                 isConnected = true;//标记通讯已成功建立
                 ConnentState.Text = "通讯状态：已连接";
                 ConnentState.Foreground = Brushes.Green;
-                TryInitHandles();
+                SystemState_Handle = client.CreateVariableHandle("PLT_VAR.SystemState");
+                Manual_Handle = client.CreateVariableHandle("HMI.Manual");
+                DevicePerameter_Handle = client.CreateVariableHandle("HMI.DevicePerameter");
             }
             catch (Exception)
             {
@@ -98,10 +99,12 @@ namespace WpfApp1
         Pages.RecipePage recipePage = new Pages.RecipePage();
         Pages.FlowPage flowPage = new Pages.FlowPage();
         Pages.IoPage ioPage = new Pages.IoPage();
-        Pages.CameraPage cameraPage = new Pages.CameraPage();
         Pages.HistoryPage historyPage = new Pages.HistoryPage();
         Pages.AlarmPage alarmPage = new Pages.AlarmPage();
+        public Pages.AlarmPage AlarmPageInstance => alarmPage;
         Pages.Event eventPage = new Pages.Event();
+        Pages.CambridgePage cambridgePage = new Pages.CambridgePage();
+
         Pages.SettingPage settingPage = new Pages.SettingPage();
 
         private void MonitoringPage_Click(object sender, RoutedEventArgs e)
@@ -124,10 +127,6 @@ namespace WpfApp1
         {
             MainContentFrame.Navigate(ioPage);
         }
-        private void CameraPage_Click(object sender, RoutedEventArgs e)
-        {
-            MainContentFrame.Navigate(cameraPage);
-        }
         private void History_Click(object sender, RoutedEventArgs e)
         {
             MainContentFrame.Navigate(historyPage);
@@ -140,28 +139,16 @@ namespace WpfApp1
         {
             MainContentFrame.Navigate(eventPage);
         }
+        private void CambridgePage_Click(object sender, RoutedEventArgs e)
+        {
+            MainContentFrame.Navigate(cambridgePage);
+        }
+
         private void SettingPage_Click(object sender, RoutedEventArgs e)
         {
             MainContentFrame.Navigate(settingPage);
         }
         #endregion
-
-
-        private void TryInitHandles()
-        {
-            try
-            {
-                if (!client.IsConnected)
-                    client.Connect(AMSNETID, PORT);
-                SystemState_Handle = client.CreateVariableHandle("HMI.SystemState");
-                Manual_Handle = client.CreateVariableHandle("HMI.Manual");
-                DevicePerameter_Handle = client.CreateVariableHandle("HMI.DevicePerameter");
-            }
-            catch
-            {
-                // 静默失败，句柄保持 0，下次断线恢复时再试
-            }
-        }
 
         #region 异步定时器任务:每隔0.1秒读取一次PLC数据并更新界面显示
         /// <summary>
@@ -176,15 +163,35 @@ namespace WpfApp1
             try
             {
                 // 断线恢复时尝试重建句柄（仅一次，由 _handlesNeedInit 门控）
-                if (_handlesNeedInit)
+                if (!client.IsConnected)
                 {
-                    TryInitHandles();
-                    _handlesNeedInit = false;
+                    try
+                    {
+                        client.Dispose();
+                        //client.Connect(AMSNETID, PORT);
+                        client.Connect(PORT);
+                    }
+                    catch (Exception)
+                    {
+                        return;//重连失败则跳过本次读取，等待下一次定时器触发重试
+                    }
+                    
                 }
 
                 // 守卫：句柄无效则跳过本次读取
-                if (SystemState_Handle == 0 || Manual_Handle == 0 || DevicePerameter_Handle == 0)
-                    return;
+                if ((SystemState_Handle == 0 || Manual_Handle == 0 || DevicePerameter_Handle == 0) && client.IsConnected)
+                {
+                    try
+                    {
+                        SystemState_Handle = client.CreateVariableHandle("PLT_VAR.SystemState");
+                        Manual_Handle = client.CreateVariableHandle("HMI.Manual");
+                        DevicePerameter_Handle = client.CreateVariableHandle("HMI.DevicePerameter");
+                    }
+                    catch (Exception)
+                    {
+                        return;//句柄创建失败则跳过本次读取，等待下一次定时器触发重试
+                    }
+                }
 
                 //读取PLC数据
                 Com_SystemState[0] = (SystemState_ADS)client.ReadAny(SystemState_Handle, typeof(SystemState_ADS));
@@ -209,11 +216,6 @@ namespace WpfApp1
                     isConnected = false;//标记通讯建立失败
                     ConnentState.Text = "通讯状态：未连接";
                     ConnentState.Foreground = Brushes.Red;
-                    // 断线时置零句柄 + 开启重建标记
-                    SystemState_Handle = 0;
-                    Manual_Handle = 0;
-                    DevicePerameter_Handle = 0;
-                    _handlesNeedInit = true;
                 }
 
             }

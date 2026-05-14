@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace WpfApp1.Controls
@@ -946,6 +947,18 @@ namespace WpfApp1.Controls
             DependencyProperty.Register(nameof(ValveBackground), typeof(Brush), typeof(ValveControl),
                 new FrameworkPropertyMetadata(Brushes.Transparent, FrameworkPropertyMetadataOptions.AffectsRender));
 
+        public static readonly RoutedEvent ClickEvent = EventManager.RegisterRoutedEvent(
+            nameof(Click),
+            RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler),
+            typeof(ValveControl));
+
+        public event RoutedEventHandler Click
+        {
+            add => AddHandler(ClickEvent, value);
+            remove => RemoveHandler(ClickEvent, value);
+        }
+
         public double ValveWidth
         {
             get => (double)GetValue(ValveWidthProperty);
@@ -986,6 +999,15 @@ namespace WpfApp1.Controls
         {
             get => (Brush)GetValue(ValveBackgroundProperty);
             set => SetValue(ValveBackgroundProperty, value);
+        }
+
+        protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            base.OnMouseLeftButtonUp(e);
+            if (e.ChangedButton != MouseButton.Left)
+                return;
+            RaiseEvent(new RoutedEventArgs(ClickEvent, this));
+            e.Handled = true;
         }
 
         protected override Size MeasureOverride(Size constraint)

@@ -26,7 +26,7 @@ namespace WpfApp1.Pages
     /// 数字量为 <c>bool</c>；模拟量为 <c>float</c>（IO 监控 Tab 的 AI/AO 网格等），数值字符串用不变文化格式化。
     /// </para>
     /// <para>
-    /// 「设备监控」Tab 展示 PLT1–PLT4；伺服 Tilt/Lift/Span 为占位，<see cref="AdsStruct.SystemState_WPF"/> 尚无对应属性，故不参与刷新。
+    /// 「设备监控」Tab 展示 PLT1–PLT4；PLT1 伺服 Tilt/Lift/Span 已接入 <see cref="AdsStruct.DevicePerameter_WPF"/>，PLT2–PLT4 伺服仍为占位。
     /// 气缸 DO 输出三态（开 / 无状态 / 关）仅由开、关两路 DO 在定时器内高亮显示（与 DI 无关）。
     /// </para>
     /// </remarks>
@@ -60,6 +60,12 @@ namespace WpfApp1.Pages
         /// <summary>设备监控气缸 DO 三态标签：<c>DevMonC_PLTx_Chuckn_Lbl*</c>，仅由 Open/Close DO 决定高亮。</summary>
         private readonly IReadOnlyList<CylinderDoTriStateBinding> _deviceMonitorCylinderDoTriStateBindings;
 
+        /// <summary>伺服轴模拟量绑定：位置、速度（float → TextBlock），数据源 <see cref="AdsStruct.DevicePerameter_WPF"/>。</summary>
+        private readonly IReadOnlyList<ServoAnalogBinding> _servoAnalogBindings;
+
+        /// <summary>伺服轴数字量绑定：使能信号（bool → Ellipse + TextBlock），数据源 <see cref="AdsStruct.DevicePerameter_WPF"/>。</summary>
+        private readonly IReadOnlyList<ServoDigitalBinding> _servoDigitalBindings;
+
         public IoPage()
         {
             InitializeComponent();
@@ -80,6 +86,9 @@ namespace WpfApp1.Pages
             _deviceMonitorDigitalBindings = BuildDeviceMonitorDigitalBindings();
             _deviceMonitorAnalogBindings = BuildAnalogTextBindings(CreateDeviceMonitorAnalogSpecs());
             _deviceMonitorCylinderDoTriStateBindings = BuildDeviceMonitorCylinderDoTriStateBindings();
+
+            _servoAnalogBindings = BuildServoAnalogBindings();
+            _servoDigitalBindings = BuildServoDigitalBindings();
 
             _ioRefreshTimer = new DispatcherTimer
             {
@@ -120,6 +129,9 @@ namespace WpfApp1.Pages
             UpdateDigitalBindings(state, _deviceMonitorDigitalBindings);
             UpdateAnalogTextBindings(state, _deviceMonitorAnalogBindings);
             UpdateDeviceMonitorCylinderDoTriStateLabels(state, _deviceMonitorCylinderDoTriStateBindings);
+
+            UpdateServoAnalogBindings();
+            UpdateServoDigitalBindings();
         }
 
         /// <summary>取已同步到界面的 WPF 状态对象（与 MainWindow 中 Sync 目标一致）。</summary>
@@ -453,6 +465,149 @@ namespace WpfApp1.Pages
             }
         }
 
+        /// <summary>构建伺服模拟量绑定：Tilt/Lift/Span 的位置和速度 → 对应 TextBlock。</summary>
+        private List<ServoAnalogBinding> BuildServoAnalogBindings()
+        {
+            Type servoType = typeof(AdsStruct.DevicePerameter_WPF);
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
+
+            var specs = new (string Prop, string ControlName, string Format, string Suffix)[]
+            {
+                ("Tilt_ActPosition", "DevMonS_PLT1_Tilt_Pos", "F2", ""),
+                ("Tilt_ActVelocity", "DevMonS_PLT1_Tilt_Vel", "F2", ""),
+                ("Lift_ActPosition", "DevMonS_PLT1_Lift_Pos", "F2", ""),
+                ("Lift_ActVelocity", "DevMonS_PLT1_Lift_Vel", "F2", ""),
+                ("Span_ActPosition", "DevMonS_PLT1_Span_Pos", "F2", ""),
+                ("Span_ActVelocity", "DevMonS_PLT1_Span_Vel", "F2", ""),
+            };
+
+            var list = new List<ServoAnalogBinding>(specs.Length);
+            for (int i = 0; i < specs.Length; i++)
+            {
+                var s = specs[i];
+                TextBlock tb = FindName(s.ControlName) as TextBlock;
+                if (tb == null)
+                {
+                    TraceBindingIssueOnce($"IoPage: 伺服模拟量未找到控件 [{s.ControlName}]，已跳过。");
+                    continue;
+                }
+
+                PropertyInfo prop = servoType.GetProperty(s.Prop, flags);
+                if (prop == null || prop.PropertyType != typeof(float))
+                {
+                    TraceBindingIssueOnce($"IoPage: 伺服类型上不存在 float 属性 [{s.Prop}]，已跳过。");
+                    continue;
+                }
+
+                list.Add(new ServoAnalogBinding(prop, tb, s.Format, s.Suffix));
+            }
+
+            return list;
+        }
+
+        /// <summary>构建伺服数字量绑定：Tilt/Lift/Span 的使能信号 → Ellipse + TextBlock。</summary>
+        private List<ServoDigitalBinding> BuildServoDigitalBindings()
+        {
+            Type servoType = typeof(AdsStruct.DevicePerameter_WPF);
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
+
+            var specs = new (string Prop, string EllipseName, string StatusName)[]
+            {
+                ("Tilt_EnableSign", "DevMonS_PLT1_Tilt_Enable", "DevMonS_PLT1_Tilt_Status"),
+                ("Lift_EnableSign", "DevMonS_PLT1_Lift_Enable", "DevMonS_PLT1_Lift_Status"),
+                ("Span_EnableSign", "DevMonS_PLT1_Span_Enable", "DevMonS_PLT1_Span_Status"),
+            };
+
+            var list = new List<ServoDigitalBinding>(specs.Length);
+            for (int i = 0; i < specs.Length; i++)
+            {
+                var s = specs[i];
+                Ellipse ellipse = FindName(s.EllipseName) as Ellipse;
+                TextBlock statusTb = FindName(s.StatusName) as TextBlock;
+                if (ellipse == null || statusTb == null)
+                {
+                    TraceBindingIssueOnce($"IoPage: 伺服数字量未找到控件 [{s.EllipseName}/{s.StatusName}]，已跳过。");
+                    continue;
+                }
+
+                PropertyInfo prop = servoType.GetProperty(s.Prop, flags);
+                if (prop == null || prop.PropertyType != typeof(bool))
+                {
+                    TraceBindingIssueOnce($"IoPage: 伺服类型上不存在 bool 属性 [{s.Prop}]，已跳过。");
+                    continue;
+                }
+
+                list.Add(new ServoDigitalBinding(prop, ellipse, statusTb));
+            }
+
+            return list;
+        }
+
+        /// <summary>刷新伺服模拟量：读取 <see cref="AdsStruct.DevicePerameter_WPF"/> 属性，差分更新 TextBlock。</summary>
+        private void UpdateServoAnalogBindings()
+        {
+            var servo = GetCurrentDevicePerameterWpf();
+            if (servo == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _servoAnalogBindings.Count; i++)
+            {
+                ServoAnalogBinding b = _servoAnalogBindings[i];
+                object raw = b.Property.GetValue(servo);
+                float v = raw is float f ? f : 0f;
+                if (float.IsNaN(v) || float.IsInfinity(v))
+                {
+                    v = 0f;
+                }
+
+                string text = string.Format(CultureInfo.InvariantCulture, "{0:" + b.NumberFormat + "}{1}", v, b.Suffix);
+                if (text == b.LastText)
+                {
+                    continue;
+                }
+
+                b.LastText = text;
+                b.Target.Text = text;
+            }
+        }
+
+        /// <summary>刷新伺服数字量：读取使能信号 bool，更新 Ellipse 颜色和状态文本。</summary>
+        private void UpdateServoDigitalBindings()
+        {
+            var servo = GetCurrentDevicePerameterWpf();
+            if (servo == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _servoDigitalBindings.Count; i++)
+            {
+                ServoDigitalBinding b = _servoDigitalBindings[i];
+                bool isOn = (bool)(b.Property.GetValue(servo) ?? false);
+                if (b.LastValue == isOn)
+                {
+                    continue;
+                }
+
+                b.LastValue = isOn;
+                b.Indicator.Fill = isOn ? Brushes.LimeGreen : Brushes.LightGray;
+                b.StatusLabel.Text = isOn ? "使能" : "未使能";
+            }
+        }
+
+        /// <summary>取已同步到界面的伺服参数 WPF 对象。</summary>
+        private static AdsStruct.DevicePerameter_WPF GetCurrentDevicePerameterWpf()
+        {
+            if (AdsService.Current_DevicePerameter == null || AdsService.Current_DevicePerameter.Count == 0)
+            {
+                return null;
+            }
+
+            return AdsService.Current_DevicePerameter[0];
+        }
+
         private static readonly SolidColorBrush CylinderLabelActiveBrush = FreezeBrush(0x00, 0x7A, 0xCC);
         private static readonly SolidColorBrush CylinderLabelInactiveBrush = FreezeBrush(0x88, 0x88, 0x88);
         private static readonly SolidColorBrush CylinderLabelFaultBrush = FreezeBrush(0xDC, 0x14, 0x3C);
@@ -770,6 +925,42 @@ namespace WpfApp1.Pages
             public string NumberFormat { get; }
             public string Suffix { get; }
             public string LastText { get; set; }
+        }
+
+        /// <summary>伺服模拟量一路：<see cref="AdsStruct.DevicePerameter_WPF"/> float 属性 → TextBlock。</summary>
+        private sealed class ServoAnalogBinding
+        {
+            public ServoAnalogBinding(PropertyInfo property, TextBlock target, string numberFormat, string suffix)
+            {
+                Property = property;
+                Target = target;
+                NumberFormat = numberFormat;
+                Suffix = suffix ?? string.Empty;
+            }
+
+            public PropertyInfo Property { get; }
+            public TextBlock Target { get; }
+            public string NumberFormat { get; }
+            public string Suffix { get; }
+            public string LastText { get; set; }
+        }
+
+        /// <summary>伺服数字量一路：<see cref="AdsStruct.DevicePerameter_WPF"/> bool 属性 → Ellipse + 状态 TextBlock。</summary>
+        private sealed class ServoDigitalBinding
+        {
+            public ServoDigitalBinding(PropertyInfo property, Ellipse indicator, TextBlock statusLabel)
+            {
+                Property = property;
+                Indicator = indicator;
+                StatusLabel = statusLabel;
+            }
+
+            public PropertyInfo Property { get; }
+            public Ellipse Indicator { get; }
+            public TextBlock StatusLabel { get; }
+
+            /// <summary>与当前 PLC 值一致则本周期不修改 Fill/Text。</summary>
+            public bool? LastValue { get; set; }
         }
     }
 }

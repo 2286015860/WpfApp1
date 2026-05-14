@@ -16,6 +16,7 @@ namespace WpfApp1.Pages
     {
         private readonly AlarmService _alarmService;
         private readonly ObservableCollection<HistoryAlarm> _historyAlarms;
+        public ObservableCollection<HistoryAlarm> HistoryAlarms => _historyAlarms;
 
         /// <summary>
         /// 当前用户权限（模拟）
@@ -300,6 +301,14 @@ namespace WpfApp1.Pages
         public int GetCurrentAlarmCount()
         {
             return _alarmService.CurrentAlarmCount;
+        }
+
+        /// <summary>
+        /// 添加历史报警（供后端测试调用）
+        /// </summary>
+        public void AddAlarmToHistory(HistoryAlarm alarm)
+        {
+            _historyAlarms.Add(alarm);
         }
 
         #endregion

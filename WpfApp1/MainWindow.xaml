@@ -14,10 +14,11 @@
             <MenuItem Header="配方参数" FontSize="20" Click="RecipePage_Click"></MenuItem>
             <MenuItem Header="流程配置" FontSize="20" Click="FlowPage_Click"></MenuItem>
             <MenuItem Header="IO监控" FontSize="20" Click="IoPage_Click"></MenuItem>
-            <MenuItem Header="相机设定" FontSize="20" Click="CameraPage_Click"></MenuItem>
             <MenuItem Header="历史记录" FontSize="20" Click="History_Click"></MenuItem>
             <MenuItem Header="报警信息" FontSize="20" Click="Alarm_Click"></MenuItem>
             <MenuItem Header="事件列表" FontSize="20" Click="EventPage_Click"></MenuItem>
+            <MenuItem Header="数据库总览" FontSize="20" Click="CambridgePage_Click"></MenuItem>
+
             <MenuItem Header="高级设置" FontSize="20" Click="SettingPage_Click"></MenuItem>
         </Menu>
         <StatusBar DockPanel.Dock="Bottom" Height="25">

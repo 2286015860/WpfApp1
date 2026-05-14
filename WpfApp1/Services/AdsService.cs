@@ -501,6 +501,18 @@ namespace WpfApp1.Services.ADS
             public float LiftMotor_RecPosition;
             [MarshalAs(UnmanagedType.R4)]
             public float SpanMotor_RecPosition;
+            [MarshalAs(UnmanagedType.R4)]
+            public float TiltMotor_JogVelocity;
+            [MarshalAs(UnmanagedType.R4)]
+            public float LiftMotor_JogVelocity;
+            [MarshalAs(UnmanagedType.R4)]
+            public float SpanMotor_JogVelocity;
+            [MarshalAs(UnmanagedType.R4)]
+            public float TiltMotor_Velocity;
+            [MarshalAs(UnmanagedType.R4)]
+            public float LiftMotor_Velocity;
+            [MarshalAs(UnmanagedType.R4)]
+            public float SpanMotor_Velocity;
             #endregion
         }
 

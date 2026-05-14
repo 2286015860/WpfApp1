@@ -7,8 +7,10 @@
              xmlns:local="clr-namespace:WpfApp1.Pages"
              mc:Ignorable="d"
              d:DesignHeight="1000"
-             d:DesignWidth="2000">
+             d:DesignWidth="2000"
+             Loaded="MonitoringPage_Loaded">
     <UserControl.Resources>
+        <local:BoolToValveColorBrushConverter x:Key="BoolToValveColorBrushConverter"/>
         <SolidColorBrush x:Key="PanelBorderBrush" Color="#4A4A4A"/>
         <SolidColorBrush x:Key="PanelHeaderBrush" Color="#ECECEC"/>
         <SolidColorBrush x:Key="PanelBodyBrush" Color="#F8F8F8"/>
@@ -28,6 +30,7 @@
             <Setter Property="FlowBlockGap" Value="100"/>
             <Setter Property="StopBehavior" Value="HoldCurrentFrame"/>
             <Setter Property="FlowMode" Value="ContinuousBlocks"/>
+            <Setter Property="IsFlowing" Value="False"/>
         </Style>
 
         <Style x:Key="DefaultBendPipeStyle" TargetType="{x:Type controls:BendingPipelineControl}">
@@ -39,6 +42,7 @@
             <Setter Property="FlowBlockGap" Value="100"/>
             <Setter Property="StopBehavior" Value="HoldCurrentFrame"/>
             <Setter Property="FlowMode" Value="ContinuousBlocks"/>
+            <Setter Property="IsFlowing" Value="False"/>
         </Style>
 
         <Style x:Key="DefaultValveStyle" TargetType="{x:Type controls:ValveControl}">
@@ -46,6 +50,14 @@
             <Setter Property="ValveHeight" Value="30"/>
             <Setter Property="StrokeThickness" Value="2.5"/>
             <Setter Property="ValveBackground" Value="#E5E5E5"/>
+            <!-- 与 Button 类似：整块区域可命中，光标为手型 -->
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="ValveBackground" Value="#C8E0FC"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <!-- Small connector dot shown above pipelines -->
@@ -67,6 +79,8 @@
         <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="10" Background="LightGray">
             <Grid>
                 <TextBlock Text="切割轨迹" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" FontWeight="Bold" />
+                <Button Name="TextWriteButton" Content="写入" Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" Padding="10,5" Click="TextWriteButton_Click"/>
+                <TextBlock Name="StatusText" Text="" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,220" FontSize="14" Foreground="#2C68FF"/>
                 <Canvas/>
             </Grid>
         </Border>
@@ -104,14 +118,22 @@
                         <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="730" PositionY="362" Height="134" Width="300" IsFlowing="False" IsReverseFlow="True"/>
 
                         <!-- valves -->
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_BathValue" Canvas.Left="350" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_MainValue" Canvas.Left="480" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_BathValue" Canvas.Left="350" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_MainValue" Canvas.Left="480" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_MainValue" Canvas.Left="855" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_BathValue" Canvas.Left="990" Canvas.Top="36" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_MainValue" Canvas.Left="855" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_BathValue" Canvas.Left="990" Canvas.Top="165" RotationAngle="0" ValveColor="Black"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_BathValue" Canvas.Left="350" Canvas.Top="36" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT1_Bath_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT1_MainValue" Canvas.Left="480" Canvas.Top="36" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT1_Main_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_BathValue" Canvas.Left="350" Canvas.Top="165" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT2_Bath_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT2_MainValue" Canvas.Left="480" Canvas.Top="165" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT2_Main_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_MainValue" Canvas.Left="855" Canvas.Top="36" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT3_Main_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT3_BathValue" Canvas.Left="990" Canvas.Top="36" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT3_Bath_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_MainValue" Canvas.Left="855" Canvas.Top="165" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT4_Main_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="PLT4_BathValue" Canvas.Left="990" Canvas.Top="165" RotationAngle="0" Click="Valve_Click"
+                            ValveColor="{Binding PLT4_Bath_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
 
                         <!-- Pipeline connector dots (overlay only, no pipe matching needed) -->
                         <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="448" Canvas.Top="48">
@@ -285,14 +307,14 @@
                         <TextBlock Canvas.Left="535" Canvas.Top="12" Text="Plate CU Main Screen" FontSize="30" FontWeight="Bold"/>
 
                         <!-- Pipelines by custom controls -->
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="480" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsFlowing="True" IsReverseFlow="True"/>
-                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="523" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsFlowing="True" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="480" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsReverseFlow="True"/>
+                        <controls:PipelineControl Style="{StaticResource DefaultPipeStyle}" PositionX="355" PositionY="523" Width="340" FlowBlockSpeed="20" Orientation="Horizontal" IsReverseFlow="True"/>
 
-                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="355" PositionY="528" Width="400" Height="85" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="False"/>
-                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="700" Height="120" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
-                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="780" Height="180" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
-                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="850" Height="240" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="True"/>
-                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="935" Height="300" FlowBlockSpeed="20" IsFlowing="True" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="RightDown" PositionX="355" PositionY="528" Width="400" Height="85" FlowBlockSpeed="20" IsReverseFlow="False"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="700" Height="120" FlowBlockSpeed="20" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="780" Height="180" FlowBlockSpeed="20" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="850" Height="240" FlowBlockSpeed="20" IsReverseFlow="True"/>
+                        <controls:BendingPipelineControl Style="{StaticResource DefaultBendPipeStyle}" Bend="DownLeft" PositionX="355" PositionY="550" Width="935" Height="300" FlowBlockSpeed="20" IsReverseFlow="False"/>
 
                         <Grid Style="{StaticResource PipelineConnectorDotStyle}" Canvas.Left="548" Canvas.Top="603">
                             <Ellipse Fill="#2E2E2E"/>
@@ -305,9 +327,12 @@
 
 
                         <!-- Valves by custom control -->
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="CcrValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="457" ValveColor="Black" ValveBackground="#E5E5E5"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="DiRinseValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="500" ValveColor="Black" ValveBackground="#E5E5E5"/>
-                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="SacValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="542" ValveColor="Black" ValveBackground="#E5E5E5"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="CcrValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="457" Click="Valve_Click"
+                            ValveColor="{Binding PLT1_Ccr_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="DiRinseValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="500" Click="Valve_Click"
+                            ValveColor="{Binding PLT1_DiRinse_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
+                        <controls:ValveControl Style="{StaticResource DefaultValveStyle}" x:Name="SacValue" ValveWidth="42" ValveHeight="42" StrokeThickness="4" Canvas.Left="400" Canvas.Top="542" Click="Valve_Click"
+                            ValveColor="{Binding PLT1_SacInlet_ValueSensor, Converter={StaticResource BoolToValveColorBrushConverter}, FallbackValue=Black}"/>
 
                         <!-- Top information panels -->
                         <Border Canvas.Left="10" Canvas.Top="60" Width="350" Height="110" BorderBrush="#6B6455" BorderThickness="2">

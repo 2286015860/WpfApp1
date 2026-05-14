@@ -365,9 +365,16 @@
                                 <!-- Tilt -->
                                 <Border Grid.Column="0" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="0,0,8,0">
                                     <StackPanel>
-                                        <TextBlock Text="Tilt 轴" FontWeight="Bold" Margin="0,0,0,8"/>
-                                        <CheckBox x:Name="TiltMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Tilt"
-                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="Tilt 轴" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <Button x:Name="TiltMotor_Reset_Btn" Content="复位" Width="44" Height="22" HorizontalAlignment="Right" Tag="Tilt" Click="MotorReset_Click"/>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <CheckBox x:Name="TiltMotor_Enable_Cb" Content="使能" Tag="Tilt"
+                                                      Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed" VerticalAlignment="Center"/>
+                                            <Ellipse x:Name="TiltMotor_EnableSign_Elp" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="12,0,4,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TiltMotor_EnableSign_Tb" Text="使能反馈" FontSize="11" VerticalAlignment="Center" Foreground="#888888"/>
+                                        </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                             <Button x:Name="TiltMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Tilt|F"
                                                     PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
@@ -398,14 +405,31 @@
                                             <TextBox x:Name="TiltMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
                                             <Button x:Name="TiltMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Tilt|Rec" Click="MotorPositionApply_Click"/>
                                         </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                                            <TextBlock Text="点动速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="TiltMotor_JogVelocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="TiltMotor_JogVelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Tilt|JogVel" Click="MotorVelocityApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="定位速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="TiltMotor_Velocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="TiltMotor_VelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Tilt|Vel" Click="MotorVelocityApply_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                                 <!-- Lift -->
                                 <Border Grid.Column="1" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="4,0,4,0">
                                     <StackPanel>
-                                        <TextBlock Text="Lift 轴" FontWeight="Bold" Margin="0,0,0,8"/>
-                                        <CheckBox x:Name="LiftMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Lift"
-                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="Lift 轴" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <Button x:Name="LiftMotor_Reset_Btn" Content="复位" Width="44" Height="22" HorizontalAlignment="Right" Tag="Lift" Click="MotorReset_Click"/>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <CheckBox x:Name="LiftMotor_Enable_Cb" Content="使能" Tag="Lift"
+                                                      Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed" VerticalAlignment="Center"/>
+                                            <Ellipse x:Name="LiftMotor_EnableSign_Elp" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="12,0,4,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="LiftMotor_EnableSign_Tb" Text="使能反馈" FontSize="11" VerticalAlignment="Center" Foreground="#888888"/>
+                                        </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                             <Button x:Name="LiftMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Lift|F"
                                                     PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
@@ -436,14 +460,31 @@
                                             <TextBox x:Name="LiftMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
                                             <Button x:Name="LiftMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Lift|Rec" Click="MotorPositionApply_Click"/>
                                         </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                                            <TextBlock Text="点动速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="LiftMotor_JogVelocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="LiftMotor_JogVelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Lift|JogVel" Click="MotorVelocityApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="定位速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="LiftMotor_Velocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="LiftMotor_VelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Lift|Vel" Click="MotorVelocityApply_Click"/>
+                                        </StackPanel>
                                     </StackPanel>
                                 </Border>
                                 <!-- Span -->
                                 <Border Grid.Column="2" BorderBrush="#DDD" BorderThickness="1" Padding="10" Margin="8,0,0,0">
                                     <StackPanel>
-                                        <TextBlock Text="Span 轴" FontWeight="Bold" Margin="0,0,0,8"/>
-                                        <CheckBox x:Name="SpanMotor_Enable_Cb" Content="使能" Margin="0,0,0,8" Tag="Span"
-                                                  Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed"/>
+                                        <Grid Margin="0,0,0,8">
+                                            <TextBlock Text="Span 轴" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <Button x:Name="SpanMotor_Reset_Btn" Content="复位" Width="44" Height="22" HorizontalAlignment="Right" Tag="Span" Click="MotorReset_Click"/>
+                                        </Grid>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <CheckBox x:Name="SpanMotor_Enable_Cb" Content="使能" Tag="Span"
+                                                      Checked="MotorEnable_Changed" Unchecked="MotorEnable_Changed" VerticalAlignment="Center"/>
+                                            <Ellipse x:Name="SpanMotor_EnableSign_Elp" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="12,0,4,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="SpanMotor_EnableSign_Tb" Text="使能反馈" FontSize="11" VerticalAlignment="Center" Foreground="#888888"/>
+                                        </StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                             <Button x:Name="SpanMotor_Jogfor_Btn" Content="正转" Width="64" Margin="0,0,6,0" Tag="J|Span|F"
                                                     PreviewMouseLeftButtonDown="MotorJog_PreviewMouseDown"
@@ -473,6 +514,16 @@
                                             <TextBlock Text="相对位移" VerticalAlignment="Center" Width="72"/>
                                             <TextBox x:Name="SpanMotor_RecPosition_Tb" Width="80" Margin="0,0,6,0"/>
                                             <Button x:Name="SpanMotor_RecApply_Btn" Content="相对定位" MinWidth="72" Tag="M|Span|Rec" Click="MotorPositionApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                                            <TextBlock Text="点动速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="SpanMotor_JogVelocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="SpanMotor_JogVelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Span|JogVel" Click="MotorVelocityApply_Click"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="定位速度" VerticalAlignment="Center" Width="72"/>
+                                            <TextBox x:Name="SpanMotor_Velocity_Tb" Width="80" Margin="0,0,6,0"/>
+                                            <Button x:Name="SpanMotor_VelocityApply_Btn" Content="应用" MinWidth="72" Tag="V|Span|Vel" Click="MotorVelocityApply_Click"/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>

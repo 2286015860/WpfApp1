@@ -416,6 +416,18 @@ namespace WpfApp1.Models
             public float LiftMotor_RecPosition { get => _LiftMotor_RecPosition; set => SetProperty(ref _LiftMotor_RecPosition, value); }
             private float _SpanMotor_RecPosition;
             public float SpanMotor_RecPosition { get => _SpanMotor_RecPosition; set => SetProperty(ref _SpanMotor_RecPosition, value); }
+            private float _TiltMotor_JogVelocity;
+            public float TiltMotor_JogVelocity { get => _TiltMotor_JogVelocity; set => SetProperty(ref _TiltMotor_JogVelocity, value); }
+            private float _LiftMotor_JogVelocity;
+            public float LiftMotor_JogVelocity { get => _LiftMotor_JogVelocity; set => SetProperty(ref _LiftMotor_JogVelocity, value); }
+            private float _SpanMotor_JogVelocity;
+            public float SpanMotor_JogVelocity { get => _SpanMotor_JogVelocity; set => SetProperty(ref _SpanMotor_JogVelocity, value); }
+            private float _TiltMotor_Velocity;
+            public float TiltMotor_Velocity { get => _TiltMotor_Velocity; set => SetProperty(ref _TiltMotor_Velocity, value); }
+            private float _LiftMotor_Velocity;
+            public float LiftMotor_Velocity { get => _LiftMotor_Velocity; set => SetProperty(ref _LiftMotor_Velocity, value); }
+            private float _SpanMotor_Velocity;
+            public float SpanMotor_Velocity { get => _SpanMotor_Velocity; set => SetProperty(ref _SpanMotor_Velocity, value); }
             #endregion
         }
         public partial class DevicePerameter_WPF : ObservableObject

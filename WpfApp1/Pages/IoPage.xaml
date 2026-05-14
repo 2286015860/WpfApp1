@@ -244,7 +244,7 @@
                         <TextBlock Grid.Row="2" Grid.Column="1" x:Name="DevMonA_PLT1_BathLevelControl" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Left" Foreground="#FF007ACC"/>
                         </Grid>
                         </GroupBox>
-                        <GroupBox Header="伺服轴（PLT1，占位 — 未接 PLC）" Style="{StaticResource GroupBoxStyle}">
+                        <GroupBox Header="伺服轴（PLT1）" Style="{StaticResource GroupBoxStyle}">
                         <Grid Margin="5">
                         <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
@@ -255,33 +255,57 @@
                         </Grid.RowDefinitions>
                         <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Background="White" BorderBrush="#FF007ACC" BorderThickness="1" Margin="0,4,0,0" Padding="8">
                         <UniformGrid Columns="3" Margin="2">
+                        <!-- Tilt -->
                         <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
                         <StackPanel>
-                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
-                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <TextBlock Text="Tilt" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <TextBlock Text="位置:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Tilt_Pos" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <TextBlock Text="速度:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Tilt_Vel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
-                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        <Ellipse x:Name="DevMonS_PLT1_Tilt_Enable" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Tilt_Status" Text="---" FontSize="10" Style="{StaticResource LabelStyle}"/>
                         </StackPanel>
                         </StackPanel>
                         </Border>
+                        <!-- Lift -->
                         <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
                         <StackPanel>
-                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
-                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <TextBlock Text="Lift" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <TextBlock Text="位置:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Lift_Pos" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <TextBlock Text="速度:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Lift_Vel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
-                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        <Ellipse x:Name="DevMonS_PLT1_Lift_Enable" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Lift_Status" Text="---" FontSize="10" Style="{StaticResource LabelStyle}"/>
                         </StackPanel>
                         </StackPanel>
                         </Border>
+                        <!-- Span -->
                         <Border Background="#FFF8F8F8" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="4" Padding="8">
                         <StackPanel>
-                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}"/>
-                        <TextBlock Text="--" Style="{StaticResource ValueTextStyle}" FontSize="12" HorizontalAlignment="Center" Margin="0,4"/>
+                        <TextBlock Text="Span" FontWeight="Bold" HorizontalAlignment="Center" Style="{StaticResource LabelStyle}" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <TextBlock Text="位置:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Span_Pos" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <TextBlock Text="速度:" FontSize="11" Style="{StaticResource LabelStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Span_Vel" Text="---" Style="{StaticResource ValueTextStyle}" FontSize="12" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="#FF007ACC"/>
+                        </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Ellipse Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
-                        <TextBlock Text="未接 PLC" FontSize="10" Style="{StaticResource LabelStyle}"/>
+                        <Ellipse x:Name="DevMonS_PLT1_Span_Enable" Width="14" Height="14" Fill="Gray" Stroke="DarkGray" StrokeThickness="1" Margin="4,0"/>
+                        <TextBlock x:Name="DevMonS_PLT1_Span_Status" Text="---" FontSize="10" Style="{StaticResource LabelStyle}"/>
                         </StackPanel>
                         </StackPanel>
                         </Border>

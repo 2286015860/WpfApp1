@@ -4,6 +4,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.ComponentModel;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Shapes;
 using WpfApp1;
 using WpfApp1.Services.ADS;
 using static WpfApp1.Services.ADS.AdsService;
@@ -18,7 +20,7 @@ namespace WpfApp1.Pages
         /// <summary>统一调度：每工位 10 个设备勾选（6 阀 + 2 气缸 + 2 模拟量），索引 0..3 对应 PLT1..4。</summary>
         private readonly CheckBox[][] _unifiedSchedByPlt;	// 统一调度勾选矩阵：4 工位 ×10 设备 CheckBox 引用
 
-        /// <summary>与 <see cref="_unifiedSchedByPlt"/> 每工位前 6 项顺序一致，供 <see cref="SetValveSwitch"/> 使用。</summary>
+        /// <summary>与 <see cref="_unifiedSchedByPlt"/> 每工位前 6 项顺序一致，供 <see cref="ManualPlcWriteHelper.SetValveSwitch"/> 使用。</summary>
         private static readonly string[] UnifiedSchedValveKeys =
         {
             "Main", "Bath", "Ccr", "DiRinse", "SacAspirator", "SacInlet"	// 与每工位阀勾选列顺序一致，对应 Manual 结构体字段名
@@ -26,8 +28,6 @@ namespace WpfApp1.Pages
 
         private const float UnifiedSchedAoForward = 100f;	// 统一调度正向：球阀开度/温控设定写 100（界面 0～100 标度）
         private const float UnifiedSchedAoReverse = 0f;	// 统一调度反向：模拟量通道写 0
-
-        private bool _suppressMotorEnableSync;	// 为 true 时忽略使能 CheckBox 事件，避免与 PLC 回读互相打架
 
         /// <summary>统一调度执行按钮：按下并成功 WriteAny 后为 true，松手或 LostCapture 后复位。</summary>
         private bool _unifiedSchedExecuteHoldActive;	// 本次按下是否已成功下发（松手仅清电机 Jog 的前提）
@@ -102,55 +102,40 @@ namespace WpfApp1.Pages
             if (!ReferenceEquals(MotorManual_GroupBox.DataContext, dp))
                 MotorManual_GroupBox.DataContext = dp;
 
-            // 仅同步电机使能反馈到 CheckBox
+            // PLC 使能反馈 → 指示灯（Ellipse + TextBlock），不再回写 CheckBox
             switch (e.PropertyName)
             {
                 case nameof(dp.Tilt_EnableSign):
-                    SyncEnableCheckBox(TiltMotor_Enable_Cb, dp.Tilt_EnableSign);
+                    SyncEnableIndicator(TiltMotor_EnableSign_Elp, TiltMotor_EnableSign_Tb, dp.Tilt_EnableSign);
                     break;
                 case nameof(dp.Lift_EnableSign):
-                    SyncEnableCheckBox(LiftMotor_Enable_Cb, dp.Lift_EnableSign);
+                    SyncEnableIndicator(LiftMotor_EnableSign_Elp, LiftMotor_EnableSign_Tb, dp.Lift_EnableSign);
                     break;
                 case nameof(dp.Span_EnableSign):
-                    SyncEnableCheckBox(SpanMotor_Enable_Cb, dp.Span_EnableSign);
+                    SyncEnableIndicator(SpanMotor_EnableSign_Elp, SpanMotor_EnableSign_Tb, dp.Span_EnableSign);
                     break;
             }
         }
 
-        private void SyncEnableCheckBox(CheckBox cb, bool value)
+        private static void SyncEnableIndicator(Ellipse elp, TextBlock tb, bool isEnabled)
         {
-            _suppressMotorEnableSync = true;
-            try { cb.IsChecked = value; }
-            finally { _suppressMotorEnableSync = false; }
+            elp.Fill = isEnabled ? Brushes.LimeGreen : Brushes.LightGray;
+            tb.Text = isEnabled ? "已使能" : "未使能";
+            tb.Foreground = isEnabled ? Brushes.LimeGreen : new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88));
         }
 
         #region 设备控制 — 写入 Com_Manual + WriteAny
 
         private static bool CanWriteManual()
         {
-            return MainWindow.isConnected	// TwinCAT/ADS 已连接
-                   && Com_Manual != null	// 手动写缓存集合已创建
-                   && Com_Manual.Count > 0;	// 至少有一条 Com_Manual[0] 可写
+            return ManualPlcWriteHelper.CanWriteManual();
         }
 
         /// <summary>将当前 <see cref="Com_Manual"/>[0] 通过 ADS 下发到 PLC；失败时可选弹窗。</summary>
         /// <returns>写入成功或未连接等未执行写入时为 true；仅在实际调用 WriteAny 且抛错时为 false。</returns>
         private bool TryWriteManualToPlc(out Exception caughtEx, bool showMessageOnFailure)
         {
-            caughtEx = null;	// 默认无异常
-            if (!CanWriteManual()) return true;	// 不具备写条件时视为「未失败」（与旧 WriteManualToPlc 行为一致）
-            try
-            {
-                client.WriteAny(Manual_Handle, Com_Manual[0]);	// 整结构体下发到 PLC 符号 Manual_Handle
-                return true;
-            }
-            catch (Exception ex)
-            {
-                caughtEx = ex;	// 传出供调用方拼提示
-                if (showMessageOnFailure)
-                    MessageBox.Show("写入手动结构体失败: " + ex.Message, "ADS", MessageBoxButton.OK, MessageBoxImage.Warning);	// 通用失败弹窗
-                return false;
-            }
+            return ManualPlcWriteHelper.TryWriteManualToPlc(out caughtEx, showMessageOnFailure);
         }
 
         private void WriteManualToPlc()
@@ -172,62 +157,11 @@ namespace WpfApp1.Pages
             if (parts.Length != 4 || parts[0] != "V") return;	// 第一段须为 V
             if (!int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int plt)	// 台号解析
                 || plt < 1 || plt > 4) return;	// 仅支持 PLT1～4
-            string vkey = parts[2];	// 阀键名，与 SetValveSwitch 一致
+            string vkey = parts[2];	// 阀键名，与 ManualPlcWriteHelper.SetValveSwitch 一致
             bool on = string.Equals(parts[3], "Open", StringComparison.OrdinalIgnoreCase);	// Open→true，否则关阀 false
             var m = Com_Manual[0];	// 待下发的手动结构体
-            SetValveSwitch(m, plt, vkey, on);	// 内存中改阀位
+            ManualPlcWriteHelper.SetValveSwitch(m, plt, vkey, on);	// 内存中改阀位
             WriteManualToPlc();	// 阀操作失败不回滚，仅提示写失败
-        }
-
-        private static void SetValveSwitch(AdsService.Manual_ADS m, int plt, string vkey, bool on)
-        {
-            switch (plt)	// 工位 1～4
-            {
-                case 1:
-                    switch (vkey)	// PLT1 单控阀
-                    {
-                        case "Main": m.PLT1_Main_Value_ManualSwitch = on; break;	// 主阀
-                        case "Bath": m.PLT1_Bath_Value_ManualSwitch = on; break;	// 浴液阀
-                        case "Ccr": m.PLT1_Ccr_Value_ManualSwitch = on; break;	// CCR 阀
-                        case "DiRinse": m.PLT1_DiRinse_Value_ManualSwitch = on; break;	// DI 冲洗阀
-                        case "SacAspirator": m.PLT1_SacAspirator_Value_ManualSwitch = on; break;	// Sac 抽吸阀
-                        case "SacInlet": m.PLT1_SacInlet_Value_ManualSwitch = on; break;	// Sac 进水阀
-                    }
-                    break;
-                case 2:
-                    switch (vkey)	// PLT2 单控阀
-                    {
-                        case "Main": m.PLT2_Main_Value_ManualSwitch = on; break;	// 主阀
-                        case "Bath": m.PLT2_Bath_Value_ManualSwitch = on; break;	// 浴液阀
-                        case "Ccr": m.PLT2_Ccr_Value_ManualSwitch = on; break;	// CCR 阀
-                        case "DiRinse": m.PLT2_DiRinse_Value_ManualSwitch = on; break;	// DI 冲洗阀
-                        case "SacAspirator": m.PLT2_SacAspirator_Value_ManualSwitch = on; break;	// Sac 抽吸阀
-                        case "SacInlet": m.PLT2_SacInlet_Value_ManualSwitch = on; break;	// Sac 进水阀
-                    }
-                    break;
-                case 3:
-                    switch (vkey)	// PLT3 单控阀
-                    {
-                        case "Main": m.PLT3_Main_Value_ManualSwitch = on; break;	// 主阀
-                        case "Bath": m.PLT3_Bath_Value_ManualSwitch = on; break;	// 浴液阀
-                        case "Ccr": m.PLT3_Ccr_Value_ManualSwitch = on; break;	// CCR 阀
-                        case "DiRinse": m.PLT3_DiRinse_Value_ManualSwitch = on; break;	// DI 冲洗阀
-                        case "SacAspirator": m.PLT3_SacAspirator_Value_ManualSwitch = on; break;	// Sac 抽吸阀
-                        case "SacInlet": m.PLT3_SacInlet_Value_ManualSwitch = on; break;	// Sac 进水阀
-                    }
-                    break;
-                case 4:
-                    switch (vkey)	// PLT4 单控阀
-                    {
-                        case "Main": m.PLT4_Main_Value_ManualSwitch = on; break;	// 主阀
-                        case "Bath": m.PLT4_Bath_Value_ManualSwitch = on; break;	// 浴液阀
-                        case "Ccr": m.PLT4_Ccr_Value_ManualSwitch = on; break;	// CCR 阀
-                        case "DiRinse": m.PLT4_DiRinse_Value_ManualSwitch = on; break;	// DI 冲洗阀
-                        case "SacAspirator": m.PLT4_SacAspirator_Value_ManualSwitch = on; break;	// Sac 抽吸阀
-                        case "SacInlet": m.PLT4_SacInlet_Value_ManualSwitch = on; break;	// Sac 进水阀
-                    }
-                    break;
-            }
         }
 
         private void ChuckManual_Click(object sender, RoutedEventArgs e)
@@ -342,7 +276,6 @@ namespace WpfApp1.Pages
 
         private void MotorEnable_Changed(object sender, RoutedEventArgs e)
         {
-            if (_suppressMotorEnableSync) return;	// 定时回读刷新 CheckBox 时不写 PLC
             if (!CanWriteManual()) return;
             if (!(sender is CheckBox cb) || !(cb.Tag is string axis)) return;	// Tag：Tilt / Lift / Span
             bool en = cb.IsChecked == true;	// 使能状态
@@ -443,6 +376,40 @@ namespace WpfApp1.Pages
             }
         }
 
+        /// <summary>复位按钮：直接清该轴 AbsBtn/RecBtn/Jogfor/Jogback 并下发，无需确认。</summary>
+        private void MotorReset_Click(object sender, RoutedEventArgs e)
+        {
+            if (!CanWriteManual()) return;
+            if (!(sender is Button btn) || !(btn.Tag is string axis)) return;	// Tag：Tilt / Lift / Span
+
+            var m = Com_Manual[0];
+            switch (axis)
+            {
+                case "Tilt":
+                    m.TiltMotor_AbsBtn = false;
+                    m.TiltMotor_RecBtn = false;
+                    m.TiltMotor_Jogfor = false;
+                    m.TiltMotor_Jogback = false;
+                    break;
+                case "Lift":
+                    m.LiftMotor_AbsBtn = false;
+                    m.LiftMotor_RecBtn = false;
+                    m.LiftMotor_Jogfor = false;
+                    m.LiftMotor_Jogback = false;
+                    break;
+                case "Span":
+                    m.SpanMotor_AbsBtn = false;
+                    m.SpanMotor_RecBtn = false;
+                    m.SpanMotor_Jogfor = false;
+                    m.SpanMotor_Jogback = false;
+                    break;
+                default: return;
+            }
+
+            if (MainWindow.isConnected)
+                WriteManualToPlc();	// 直接下发，不弹窗确认
+        }
+
         private void MotorPositionApply_Click(object sender, RoutedEventArgs e)
         {
             if (!CanWriteManual()) return;
@@ -494,6 +461,84 @@ namespace WpfApp1.Pages
                 if (isAbs) { m.SpanMotor_AbsPosition = value; PulseBool(() => m.SpanMotor_AbsBtn = true); }	// Span 无额外夹紧
                 else { m.SpanMotor_RecPosition = value; PulseBool(() => m.SpanMotor_RecBtn = true); }
             }
+        }
+
+        private void MotorVelocityApply_Click(object sender, RoutedEventArgs e)
+        {
+            if (!CanWriteManual()) return;
+            if (!(sender is Button btn) || !(btn.Tag is string tag)) return;	// V|轴|JogVel 或 Vel
+            var parts = tag.Split('|');
+            if (parts.Length != 3 || parts[0] != "V") return;	// 伺服速度前缀 V
+            string axis = parts[1];	// Tilt/Lift/Span
+            bool isJogVel = parts[2] == "JogVel";	// 点动速度或定位速度
+            if (!isJogVel && parts[2] != "Vel") return;
+
+            TextBox tb = GetMotorVelocityTextBox(axis, isJogVel);	// 对应输入框
+            if (tb == null) return;
+            if (!TryParseMotorFloat(tb.Text, out float value))	// 解析目标值
+            {
+                MessageBox.Show("请输入有效数字。", "伺服速度", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (value < 0)	// 速度非负校验
+            {
+                MessageBox.Show("速度值必须为非负数。", "伺服速度", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string modeLabel = isJogVel ? "点动速度" : "定位速度";	// 弹窗文案
+            var r = MessageBox.Show(
+                $"确认设置 {axis} 轴 {modeLabel} = {value.ToString(CultureInfo.InvariantCulture)} ？",
+                "确认",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            if (r != MessageBoxResult.Yes) return;	// 用户取消
+
+            var m = Com_Manual[0];
+            switch (axis)
+            {
+                case "Tilt":
+                    if (isJogVel) m.TiltMotor_JogVelocity = value;
+                    else m.TiltMotor_Velocity = value;
+                    break;
+                case "Lift":
+                    if (isJogVel) m.LiftMotor_JogVelocity = value;
+                    else m.LiftMotor_Velocity = value;
+                    break;
+                case "Span":
+                    if (isJogVel) m.SpanMotor_JogVelocity = value;
+                    else m.SpanMotor_Velocity = value;
+                    break;
+                default: return;
+            }
+
+            if (MainWindow.isConnected)
+                WriteManualToPlc();	// 立即下发
+        }
+
+        private TextBox GetMotorVelocityTextBox(string axis, bool isJogVel)
+        {
+            if (isJogVel)	// 点动速度 TextBox
+            {
+                switch (axis)
+                {
+                    case "Tilt": return TiltMotor_JogVelocity_Tb;
+                    case "Lift": return LiftMotor_JogVelocity_Tb;
+                    case "Span": return SpanMotor_JogVelocity_Tb;
+                }
+            }
+            else	// 定位速度 TextBox
+            {
+                switch (axis)
+                {
+                    case "Tilt": return TiltMotor_Velocity_Tb;
+                    case "Lift": return LiftMotor_Velocity_Tb;
+                    case "Span": return SpanMotor_Velocity_Tb;
+                }
+            }
+
+            return null;
         }
 
         private TextBox GetMotorPositionTextBox(string axis, bool isAbs)
@@ -596,7 +641,7 @@ namespace WpfApp1.Pages
                 for (int vi = 0; vi < 6; vi++)	// 六个单控阀
                 {
                     if (row[vi].IsChecked == true)
-                        SetValveSwitch(m, plt, UnifiedSchedValveKeys[vi], forward);	// 正向开阀 true / 反向关阀 false
+                        ManualPlcWriteHelper.SetValveSwitch(m, plt, UnifiedSchedValveKeys[vi], forward);	// 正向开阀 true / 反向关阀 false
                 }
 
                 if (row[6].IsChecked == true)

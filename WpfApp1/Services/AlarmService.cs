@@ -254,6 +254,30 @@ namespace WpfApp1.Services
         /// </summary>
         public bool HasCurrentAlarms => CurrentAlarms.Count > 0;
 
+        /// <summary>
+        /// 直接添加报警（无需报警库中预先存在）
+        /// </summary>
+        public CurrentAlarm AddAlarmDirect(string alarmCode, string alarmName, string alarmReason)
+        {
+            var existingAlarm = CurrentAlarms.FirstOrDefault(a => a.AlarmCode == alarmCode);
+            if (existingAlarm != null)
+                return null;
+
+            var currentAlarm = new CurrentAlarm
+            {
+                AlarmCode = alarmCode,
+                AlarmName = alarmName,
+                AlarmReason = alarmReason,
+                OccurTime = DateTime.Now
+            };
+
+            CurrentAlarms.Add(currentAlarm);
+            AlarmOccurred?.Invoke(this, currentAlarm);
+
+            System.Diagnostics.Debug.WriteLine($"报警发生（直接）：{alarmCode} - {alarmName}");
+            return currentAlarm;
+        }
+
         #endregion
     }
 }
